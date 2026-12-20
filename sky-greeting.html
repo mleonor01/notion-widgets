@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky greeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2C3A52;--slate:#59708F;--mist:#AEBBD0;--cream:#F3EEE6;--blush:#E6C7CE;--lav:#C9C0E0;--night:#141B2B}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.lab{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+
+.wrap{position:relative;width:100%;height:100%;min-height:200px;border-radius:14px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.tx{position:absolute;left:30px;top:24px;right:42%;bottom:20px;display:flex;flex-direction:column}
+.g{font-size:clamp(28px,4.4vw,44px);font-weight:500;line-height:1.05;margin:10px 0 8px}
+.q{font:italic 500 clamp(14px,1.8vw,18px)/1.35 'Cormorant Garamond',serif;opacity:.88;max-width:420px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.chip{font:500 11.5px Inter;padding:6px 10px;border-radius:20px;white-space:nowrap;backdrop-filter:blur(6px)}
+@media (max-width:640px){.tx{left:22px;top:18px;right:26%;bottom:16px}.g{font-size:30px;margin:8px 0 6px}.q{font-size:14px}.chips{gap:5px}.chip{font-size:10.5px;padding:4px 8px}.chip.x{display:none}}
+
+</style></head><body>
+<div class="wrap" id="w"><canvas id="cv"></canvas><div class="tx" id="tx"><div class="lab" id="dl"></div><div class="g serif" id="gr"></div><div class="q" id="q"></div><div class="chips" id="ch"></div></div></div>
+<script>
+/* ── edit these ───────────────────────────── */
+const CONFIG = {
+  name: 'Nonô',
+  location: 'auto',   // 'auto' = follow where you are (your device's time zone) · 'fixed' = always the city below
+  city: { name: 'Lisboa', lat: 38.7223, lon: -9.1393, tz: 'Europe/Lisbon' },
+  quotes: ['Per aspera ad astra.', 'Imagination is the only weapon in the war against reality.', 'If it doesn’t challenge you, it doesn’t change you.',
+           'Well-behaved women seldom make history.', 'We are all made of stardust.', 'Even the smallest person can change the course of the future.',
+           'Research is formalized curiosity.', 'Good things take time.']
+};
+const THEME = 'night'; // 'night' or 'paper'
+/* ─────────────────────────────────────────── */
+
+const PLACES = {"Europe/Lisbon":["Lisboa",38.72,-9.14],"Atlantic/Azores":["Ponta Delgada",37.74,-25.67],"Atlantic/Madeira":["Funchal",32.65,-16.91],"Europe/Madrid":["Madrid",40.42,-3.7],"Atlantic/Canary":["Las Palmas",28.12,-15.43],"Europe/Paris":["Paris",48.86,2.35],"Europe/Brussels":["Bruxelles",50.85,4.35],"Europe/Amsterdam":["Amsterdam",52.37,4.9],"Europe/Luxembourg":["Luxembourg",49.61,6.13],"Europe/Berlin":["Berlin",52.52,13.4],"Europe/Zurich":["Zürich",47.38,8.54],"Europe/Vienna":["Wien",48.21,16.37],"Europe/Rome":["Roma",41.9,12.5],"Europe/Vatican":["Città del Vaticano",41.9,12.45],"Europe/Prague":["Praha",50.08,14.44],"Europe/Warsaw":["Warszawa",52.23,21.01],"Europe/Budapest":["Budapest",47.5,19.04],"Europe/Stockholm":["Stockholm",59.33,18.07],"Europe/Oslo":["Oslo",59.91,10.75],"Europe/Copenhagen":["København",55.68,12.57],"Europe/Helsinki":["Helsinki",60.17,24.94],"Europe/Dublin":["Dublin",53.35,-6.26],"Europe/London":["London",51.51,-0.13],"Europe/Athens":["Athens",37.98,23.73],"Europe/Istanbul":["Istanbul",41.01,28.98],"Europe/Bucharest":["București",44.43,26.1],"Europe/Sofia":["Sofia",42.7,23.32],"Europe/Kiev":["Kyiv",50.45,30.52],"Europe/Kyiv":["Kyiv",50.45,30.52],"Europe/Moscow":["Moscow",55.76,37.62],"Europe/Belgrade":["Beograd",44.79,20.45],"Europe/Zagreb":["Zagreb",45.81,15.98],"Europe/Ljubljana":["Ljubljana",46.06,14.51],"Europe/Bratislava":["Bratislava",48.15,17.11],"Europe/Vilnius":["Vilnius",54.69,25.28],"Europe/Riga":["Rīga",56.95,24.11],"Europe/Tallinn":["Tallinn",59.44,24.75],"Europe/Monaco":["Monaco",43.74,7.42],"Europe/Malta":["Valletta",35.9,14.51],"Europe/Andorra":["Andorra la Vella",42.51,1.52],"Atlantic/Reykjavik":["Reykjavík",64.15,-21.94],"Europe/Chisinau":["Chișinău",47.01,28.86],"Europe/Minsk":["Minsk",53.9,27.56],"Europe/Sarajevo":["Sarajevo",43.86,18.41],"Europe/Skopje":["Skopje",42.0,21.43],"Europe/Tirane":["Tirana",41.33,19.82],"Europe/Podgorica":["Podgorica",42.44,19.26],"Asia/Nicosia":["Nicosia",35.17,33.36],"Europe/Gibraltar":["Gibraltar",36.14,-5.35],"America/New_York":["New York",40.71,-74.01],"America/Toronto":["Toronto",43.65,-79.38],"America/Montreal":["Montréal",45.5,-73.57],"America/Chicago":["Chicago",41.88,-87.63],"America/Denver":["Denver",39.74,-104.99],"America/Phoenix":["Phoenix",33.45,-112.07],"America/Los_Angeles":["Los Angeles",34.05,-118.24],"America/Vancouver":["Vancouver",49.28,-123.12],"America/Edmonton":["Edmonton",53.55,-113.49],"America/Winnipeg":["Winnipeg",49.9,-97.14],"America/Halifax":["Halifax",44.65,-63.57],"America/St_Johns":["St. John’s",47.56,-52.71],"America/Anchorage":["Anchorage",61.22,-149.9],"Pacific/Honolulu":["Honolulu",21.31,-157.86],"America/Mexico_City":["Ciudad de México",19.43,-99.13],"America/Havana":["La Habana",23.11,-82.37],"America/Panama":["Panamá",8.98,-79.52],"America/Bogota":["Bogotá",4.71,-74.07],"America/Lima":["Lima",-12.05,-77.04],"America/Caracas":["Caracas",10.48,-66.9],"America/Sao_Paulo":["São Paulo",-23.55,-46.63],"America/Bahia":["Salvador",-12.97,-38.5],"America/Recife":["Recife",-8.05,-34.88],"America/Fortaleza":["Fortaleza",-3.73,-38.53],"America/Manaus":["Manaus",-3.12,-60.02],"America/Belem":["Belém",-1.46,-48.5],"America/Argentina/Buenos_Aires":["Buenos Aires",-34.6,-58.38],"America/Buenos_Aires":["Buenos Aires",-34.6,-58.38],"America/Santiago":["Santiago",-33.45,-70.67],"America/Montevideo":["Montevideo",-34.9,-56.16],"America/La_Paz":["La Paz",-16.5,-68.15],"America/Asuncion":["Asunción",-25.26,-57.58],"America/Guatemala":["Guatemala",14.63,-90.51],"America/Costa_Rica":["San José",9.93,-84.08],"America/Santo_Domingo":["Santo Domingo",18.49,-69.93],"America/Puerto_Rico":["San Juan",18.47,-66.11],"Africa/Luanda":["Luanda",-8.84,13.23],"Africa/Maputo":["Maputo",-25.97,32.57],"Atlantic/Cape_Verde":["Praia",14.93,-23.51],"Africa/Bissau":["Bissau",11.86,-15.6],"Africa/Sao_Tome":["São Tomé",0.34,6.73],"Africa/Cairo":["Cairo",30.04,31.24],"Africa/Johannesburg":["Johannesburg",-26.2,28.05],"Africa/Lagos":["Lagos",6.52,3.38],"Africa/Nairobi":["Nairobi",-1.29,36.82],"Africa/Casablanca":["Casablanca",33.57,-7.59],"Africa/Algiers":["Alger",36.75,3.06],"Africa/Tunis":["Tunis",36.81,10.18],"Africa/Dakar":["Dakar",14.72,-17.47],"Africa/Accra":["Accra",5.6,-0.19],"Africa/Addis_Ababa":["Addis Ababa",9.03,38.74],"Africa/Kinshasa":["Kinshasa",-4.44,15.27],"Africa/Abidjan":["Abidjan",5.36,-4.01],"Africa/Kigali":["Kigali",-1.95,30.06],"Africa/Windhoek":["Windhoek",-22.56,17.08],"Asia/Tokyo":["Tokyo",35.68,139.69],"Asia/Seoul":["Seoul",37.57,126.98],"Asia/Shanghai":["Beijing",39.9,116.4],"Asia/Hong_Kong":["Hong Kong",22.32,114.17],"Asia/Macau":["Macau",22.2,113.54],"Asia/Taipei":["Taipei",25.03,121.57],"Asia/Singapore":["Singapore",1.35,103.82],"Asia/Bangkok":["Bangkok",13.76,100.5],"Asia/Jakarta":["Jakarta",-6.21,106.85],"Asia/Manila":["Manila",14.6,120.98],"Asia/Kuala_Lumpur":["Kuala Lumpur",3.14,101.69],"Asia/Ho_Chi_Minh":["Hồ Chí Minh",10.82,106.63],"Asia/Saigon":["Hồ Chí Minh",10.82,106.63],"Asia/Kolkata":["New Delhi",28.61,77.21],"Asia/Calcutta":["New Delhi",28.61,77.21],"Asia/Dubai":["Dubai",25.2,55.27],"Asia/Qatar":["Doha",25.29,51.53],"Asia/Riyadh":["Riyadh",24.71,46.68],"Asia/Tehran":["Tehran",35.69,51.39],"Asia/Jerusalem":["Jerusalem",31.77,35.21],"Asia/Tel_Aviv":["Tel Aviv",32.09,34.78],"Asia/Beirut":["Beirut",33.89,35.5],"Asia/Amman":["Amman",31.95,35.93],"Asia/Baghdad":["Baghdad",33.31,44.37],"Asia/Karachi":["Karachi",24.86,67.01],"Asia/Dhaka":["Dhaka",23.81,90.41],"Asia/Kathmandu":["Kathmandu",27.72,85.32],"Asia/Tbilisi":["Tbilisi",41.72,44.79],"Asia/Yerevan":["Yerevan",40.18,44.51],"Asia/Baku":["Baku",40.41,49.87],"Asia/Almaty":["Almaty",43.24,76.89],"Asia/Tashkent":["Tashkent",41.3,69.24],"Asia/Dili":["Díli",-8.56,125.57],"Asia/Colombo":["Colombo",6.93,79.86],"Asia/Kabul":["Kabul",34.56,69.21],"Asia/Ulaanbaatar":["Ulaanbaatar",47.89,106.91],"Australia/Sydney":["Sydney",-33.87,151.21],"Australia/Melbourne":["Melbourne",-37.81,144.96],"Australia/Brisbane":["Brisbane",-27.47,153.03],"Australia/Perth":["Perth",-31.95,115.86],"Australia/Adelaide":["Adelaide",-34.93,138.6],"Pacific/Auckland":["Auckland",-36.85,174.76],"Pacific/Fiji":["Suva",-18.14,178.44]};
+// follow where you are: the device's time zone gives the city, its clock and its sky (no permission, works inside Notion)
+(function whereAmI() {
+  if (CONFIG.location !== 'auto') return;
+  let tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return; }
+  if (!tz || tz === CONFIG.city.tz) return;
+  const k = PLACES[tz];
+  if (k) CONFIG.city = { name: k[0], lat: k[1], lon: k[2], tz };
+  else CONFIG.city = { name: tz.split('/').pop().replace(/_/g, ' '), lat: CONFIG.city.lat, lon: -new Date().getTimezoneOffset() / 4, tz };
+})();
+const NOW = () => { const m = location.hash.match(/t=([^&]+)/); return m ? new Date(decodeURIComponent(m[1])) : new Date(); };
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function parts(d, tz = CONFIG.city.tz) {
+  const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'long', hourCycle: 'h23' })
+    .formatToParts(d).forEach(p => o[p.type] = p.value);
+  return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour, min: +o.minute, s: +o.second, wd: o.weekday };
+}
+const hm = (d, tz = CONFIG.city.tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+const dshort = (d, tz = CONFIG.city.tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+const R = Math.PI / 180;
+function sunTimes(date, lat = CONFIG.city.lat, lon = CONFIG.city.lon) {
+  const p = parts(date); const jd = Date.UTC(p.y, p.m - 1, p.d, 12) / 864e5 + 2440587.5;
+  const n = Math.round(jd - 2451545.0 + 0.0008), Js = n - lon / 360;
+  const M = (357.5291 + 0.98560028 * Js) % 360;
+  const C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R);
+  const L = (M + C + 180 + 102.9372) % 360;
+  const Jt = 2451545.0 + Js + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R);
+  const dec = Math.asin(Math.sin(L * R) * Math.sin(23.44 * R));
+  const cw = (Math.sin(-0.833 * R) - Math.sin(lat * R) * Math.sin(dec)) / (Math.cos(lat * R) * Math.cos(dec));
+  const w = Math.acos(Math.max(-1, Math.min(1, cw))) / R;
+  const T = j => new Date((j - 2440587.5) * 864e5);
+  return { rise: T(Jt - w / 360), set: T(Jt + w / 360), noon: T(Jt) };
+}
+const SYN = 29.530588853, REF = Date.UTC(2000, 0, 6, 18, 14) / 864e5;
+function moonFrac(d) { const a = ((d.getTime() / 864e5 - REF) % SYN + SYN) % SYN; return a / SYN; }
+function moonInfo(d) {
+  const f = moonFrac(d), illum = (1 - Math.cos(2 * Math.PI * f)) / 2;
+  const nm = f < .034 ? 'New Moon' : f < .216 ? 'Waxing Crescent' : f < .284 ? 'First Quarter' : f < .466 ? 'Waxing Gibbous' : f < .534 ? 'Full Moon' : f < .716 ? 'Waning Gibbous' : f < .784 ? 'Last Quarter' : f < .966 ? 'Waning Crescent' : 'New Moon';
+  const add = x => new Date(d.getTime() + x * SYN * 864e5);
+  return { f, illum, name: nm, age: f * SYN, nextFull: add(((0.5 - f) % 1 + 1) % 1 || 1), nextNew: add(1 - f) };
+}
+const MOON_NAMES = ['Wolf', 'Snow', 'Worm', 'Pink', 'Flower', 'Strawberry', 'Buck', 'Sturgeon', 'Harvest', 'Hunter’s', 'Beaver', 'Cold'];
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function setupCanvas(cv) { const dpr = Math.max(2, window.devicePixelRatio || 1); const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, r.width, r.height]; }
+function sparkle(c, x, y, s, col, a = 1) { const k = s * .16; c.save(); c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.moveTo(x, y - s); c.bezierCurveTo(x + k, y - k, x + k, y - k, x + s, y); c.bezierCurveTo(x + k, y + k, x + k, y + k, x, y + s); c.bezierCurveTo(x - k, y + k, x - k, y + k, x - s, y); c.bezierCurveTo(x - k, y - k, x - k, y - k, x, y - s); c.fill(); c.restore(); }
+function starfield(c, w, h, n, seed, col = '#fff', amax = .9, ymax = 1) {
+  const r = rng(seed); for (let i = 0; i < n; i++) { const x = r() * w, y = Math.pow(r(), 1.3) * h * ymax, big = r() < .06; c.globalAlpha = (.18 + r() * .7) * amax; c.fillStyle = col; c.beginPath(); c.arc(x, y, big ? 1.1 + r() * .6 : .35 + r() * .55, 0, 7); c.fill(); }
+  c.globalAlpha = 1; for (let i = 0; i < Math.max(2, n / 40); i++) sparkle(c, r() * w, r() * h * .7 * ymax, 2.5 + r() * 3, col, .55 * amax);
+}
+// a recognisable moon: maria, rays, limb darkening, real phase shadow
+function drawMoon(c, cx, cy, r, f, opt = {}) {
+  const { shadow = 'rgba(14,19,32,.9)', earth = .07, glow = 0 } = opt;
+  if (glow) { const g = c.createRadialGradient(cx, cy, r * .9, cx, cy, r * 2.4); g.addColorStop(0, `rgba(243,238,230,${glow})`); g.addColorStop(1, 'rgba(243,238,230,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, r * 2.4, 0, 7); c.fill(); }
+  c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+  let g = c.createRadialGradient(cx - r * .35, cy - r * .35, r * .05, cx, cy, r * 1.05); g.addColorStop(0, '#FBF8F1'); g.addColorStop(1, '#D8D2C4'); c.fillStyle = g; c.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  const MAR = [[-.36, -.38, .30, .24, .30], [.06, -.32, .20, .18, .28], [.22, -.06, .23, .21, .27], [.6, -.18, .13, .11, .30], [-.58, .08, .30, .46, .20], [-.18, .34, .24, .17, .23], [.28, .32, .16, .13, .18], [-.02, .06, .12, .10, .16], [.42, .52, .10, .08, .14]];
+  MAR.forEach(([x, y, rx, ry, a]) => { const X = cx + x * r, Y = cy + y * r, gg = c.createRadialGradient(X, Y, 0, X, Y, Math.max(rx, ry) * r); gg.addColorStop(0, `rgba(118,122,134,${a})`); gg.addColorStop(.7, `rgba(118,122,134,${a * .55})`); gg.addColorStop(1, 'rgba(118,122,134,0)'); c.fillStyle = gg; c.beginPath(); c.ellipse(X, Y, rx * r, ry * r, x * .6, 0, 7); c.fill(); });
+  const rr = rng(5); for (let i = 0; i < 40; i++) { const a = rr() * 7, d = Math.sqrt(rr()) * r * .92, X = cx + Math.cos(a) * d, Y = cy + Math.sin(a) * d, s = r * (.01 + rr() * .028); const cg = c.createRadialGradient(X - s * .3, Y - s * .3, 0, X, Y, s); cg.addColorStop(0, 'rgba(255,255,255,.10)'); cg.addColorStop(.55, 'rgba(105,108,120,.16)'); cg.addColorStop(1, 'rgba(105,108,120,0)'); c.fillStyle = cg; c.beginPath(); c.arc(X, Y, s, 0, 7); c.fill(); }
+  const tx = cx - .1 * r, ty = cy + .62 * r; c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = Math.max(.5, r * .008); for (let i = 0; i < 14; i++) { const a = i / 14 * 7 + .2; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx + Math.cos(a) * r * (.35 + (i % 3) * .12), ty + Math.sin(a) * r * (.35 + (i % 3) * .12)); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(tx, ty, r * .035, 0, 7); c.fill();
+  const lg = c.createRadialGradient(cx, cy, r * .55, cx, cy, r); lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(50,50,62,.28)'); c.fillStyle = lg; c.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  // shadow
+  if (f > .004 && f < .996 && Math.abs(f - .5) > .004) {
+    const k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, wax = f < .5, cres = k > 0;
+    c.filter = `blur(${Math.max(.6, r * .018)}px)`; c.fillStyle = shadow; c.beginPath(); c.moveTo(cx, cy - r);
+    if (wax) { c.arc(cx, cy, r + 1, -Math.PI / 2, Math.PI / 2, true); if (cres) c.ellipse(cx, cy, rx, r + 1, 0, Math.PI / 2, -Math.PI / 2, true); else c.ellipse(cx, cy, rx, r + 1, 0, Math.PI / 2, 1.5 * Math.PI, false); }
+    else { c.arc(cx, cy, r + 1, -Math.PI / 2, Math.PI / 2, false); if (cres) c.ellipse(cx, cy, rx, r + 1, 0, Math.PI / 2, 1.5 * Math.PI, false); else c.ellipse(cx, cy, rx, r + 1, 0, Math.PI / 2, -Math.PI / 2, true); }
+    c.fill(); c.filter = 'none';
+  } else if (f <= .004 || f >= .996) { c.fillStyle = shadow; c.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  c.restore();
+  if (earth) { c.strokeStyle = `rgba(243,238,230,${earth})`; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke(); }
+}
+const PAL = THEME === 'paper' ? { bg: '#FBFAF7', bg2: '#F3F1EC', ink: '#2C3A52', soft: '#59708F', faint: 'rgba(44,58,82,.45)', line: 'rgba(44,58,82,.16)', star: '#59708F', accent: '#C99AA6', moonShadow: 'rgba(89,112,143,.55)' }
+  : { bg: '#18203A', bg2: '#0F1424', ink: '#F3EEE6', soft: '#C4CDDC', faint: 'rgba(243,238,230,.55)', line: 'rgba(243,238,230,.16)', star: '#F3EEE6', accent: '#E6C7CE', moonShadow: 'rgba(14,19,32,.9)' };
+function paintBg(c, w, h, seed = 3, nStars = 90) {
+  if (THEME === 'paper') { c.fillStyle = PAL.bg; c.fillRect(0, 0, w, h); const r = rng(seed); for (let i = 0; i < nStars * .5; i++) { const x = r() * w, y = r() * h; if (r() < .25) sparkle(c, x, y, 2 + r() * 2.2, PAL.star, .35); else { c.globalAlpha = .25; c.fillStyle = PAL.star; c.beginPath(); c.arc(x, y, .6, 0, 7); c.fill(); c.globalAlpha = 1; } } return; }
+  const g = c.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, '#0F1424'); g.addColorStop(.6, '#1C2640'); g.addColorStop(1, '#2C3756'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const hz = c.createRadialGradient(w * .5, h * 1.1, 0, w * .5, h * 1.1, h * .9); hz.addColorStop(0, 'rgba(201,192,224,.22)'); hz.addColorStop(1, 'rgba(201,192,224,0)'); c.fillStyle = hz; c.fillRect(0, 0, w, h);
+  starfield(c, w, h, nStars, seed);
+}
+
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function mix(c1, c2, t) { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(c1), B = p(c2); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; }
+const KEYS = { night: ['#0D1322', '#1E2944', '#36426A', 1], dawn: ['#2E3A5C', '#8C8BB0', '#EAC9C4', .45], day: ['#8FA4C2', '#C9D5E3', '#F1EEE8', 0], dusk: ['#2B3556', '#7E7FA8', '#E3B9BE', .5] };
+function skyAt(min, rise, set) {
+  const pts = [[rise - 100, 'night'], [rise - 10, 'dawn'], [rise + 70, 'day'], [set - 70, 'day'], [set + 10, 'dusk'], [set + 100, 'night']];
+  if (min <= pts[0][0] || min >= pts[5][0]) return KEYS.night;
+  for (let i = 0; i < 5; i++) { const [a, ka] = pts[i], [b, kb] = pts[i + 1]; if (min >= a && min <= b) { const t = (min - a) / (b - a); const A = KEYS[ka], B = KEYS[kb]; return [mix(A[0], B[0], t), mix(A[1], B[1], t), mix(A[2], B[2], t), lerp(A[3], B[3], t)]; } }
+}
+function draw() {
+  const d = NOW(), p = parts(d), st = sunTimes(d), mi = moonInfo(d);
+  const tm = x => { const q = parts(x); return q.h * 60 + q.min; };
+  const min = p.h * 60 + p.min, rise = tm(st.rise), set = tm(st.set);
+  const [c, w, h] = setupCanvas(document.getElementById('cv'));
+  const [top, mid, hor, dark] = skyAt(min, rise, set);
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, top); g.addColorStop(.6, mid); g.addColorStop(1, hor); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const isNight = min < rise - 40 || min > set + 40;
+  const starA = Math.max(0, Math.min(1, (min < rise ? (rise - min) : (min - set)) / 90));
+  if (starA > 0) starfield(c, w, h, Math.round(w * h / 900), 7, '#fff', starA, .85);
+  // sun path
+  const x0 = w * .58, x1 = w * .97, by = h * .93, ar = (x1 - x0) / 2, acx = (x0 + x1) / 2;
+  c.setLineDash([2, 5]); c.strokeStyle = dark > .3 ? 'rgba(243,238,230,.35)' : 'rgba(44,58,82,.35)'; c.lineWidth = 1; c.beginPath(); c.ellipse(acx, by, ar, h * .55, 0, Math.PI, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+  c.fillStyle = c.strokeStyle; c.beginPath(); c.moveTo(x0 - 10, by); c.lineTo(x1 + 10, by); c.lineWidth = .8; c.stroke();
+  if (!isNight || (min > rise - 40 && min < set + 40)) { const t = Math.max(0, Math.min(1, (min - rise) / (set - rise))); const sx = acx - ar * Math.cos(Math.PI * t), sy = by - h * .55 * Math.sin(Math.PI * t);
+    const sg = c.createRadialGradient(sx, sy, 0, sx, sy, 26); sg.addColorStop(0, 'rgba(255,244,220,.95)'); sg.addColorStop(.25, 'rgba(255,236,205,.55)'); sg.addColorStop(1, 'rgba(255,236,205,0)'); c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 26, 0, 7); c.fill(); c.fillStyle = '#FFF6E6'; c.beginPath(); c.arc(sx, sy, 5, 0, 7); c.fill(); }
+  // moon
+  const mr = isNight ? Math.min(h * .2, 44) : Math.min(h * .12, 26), mx = isNight ? w * .8 : w * .91, my = isNight ? h * .34 : h * .2;  // by day the moon steps aside for the sun
+  c.globalAlpha = isNight ? 1 : .55; drawMoon(c, mx, my, mr, mi.f, { glow: isNight ? .22 : 0, shadow: isNight ? 'rgba(12,17,30,.92)' : 'rgba(120,135,165,.55)', earth: isNight ? .1 : 0 }); c.globalAlpha = 1;
+  // horizon mist
+  const mg = c.createLinearGradient(0, h * .75, 0, h); mg.addColorStop(0, 'rgba(255,255,255,0)'); mg.addColorStop(1, `rgba(255,255,255,${isNight ? .05 : .18})`); c.fillStyle = mg; c.fillRect(0, h * .75, w, h * .25);
+  // text
+  const light = dark > .3, ink = light ? '#F3EEE6' : '#2C3A52';
+  const tx = document.getElementById('tx'); tx.style.color = ink;
+  const greet = p.h < 5 ? 'Good night' : p.h < 12 ? 'Good morning' : p.h < 18 ? 'Good afternoon' : p.h < 22 ? 'Good evening' : 'Good night';
+  document.getElementById('dl').textContent = `${p.wd} · ${p.d} ${MONTHS[p.m - 1]} · ${CONFIG.city.name}`;
+  document.getElementById('gr').textContent = `${greet}, ${CONFIG.name}`.normalize('NFC');
+  const doy = Math.floor((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(p.y, 0, 1)) / 864e5) + 1, len = (p.y % 4 === 0 && (p.y % 100 || p.y % 400 === 0)) ? 366 : 365;
+  document.getElementById('q').textContent = '“' + CONFIG.quotes[doy % CONFIG.quotes.length].replace(/\.$/, '') + '”';
+  const chip = t => `<span class="chip" style="background:${light ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.55)'};border:1px solid ${light ? 'rgba(255,255,255,.18)' : 'rgba(44,58,82,.12)'}">${t}</span>`;
+  document.getElementById('ch').innerHTML = chip(`☀︎ ${hm(st.rise)} – ${hm(st.set)}`) + chip(`☾ ${mi.name} · ${Math.round(mi.illum * 100)}%`) + chip(`✧ Day ${doy} of ${len}`).replace('class="chip"','class="chip x"');
+}
+draw(); addEventListener('resize', draw); setInterval(draw, 60000);
+
+</script></body></html>
