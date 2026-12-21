@@ -6,6 +6,8 @@
 <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}canvas{display:block;width:100%;height:100%;touch-action:none}
 :root{--bg1:#FBFAF7;--bg2:#F4F1EA;--ink:#2C3A52;--soft:#59708F;--faint:rgba(44,58,82,.45);--line:rgba(44,58,82,.10);--blush:#C99AA6;--chip:#EDEFF4;--chipon:#2C3A52;--chipink:#F7F2EA}
 .night{--bg1:#1B2440;--bg2:#0F1424;--ink:#F3EEE6;--soft:#C4CDDC;--faint:rgba(243,238,230,.5);--line:rgba(243,238,230,.14);--blush:#E6C7CE;--chip:rgba(243,238,230,.09);--chipon:#E6C7CE;--chipink:#18203A}
+.dusk{--bg1:#EEE9F1;--bg2:#DED6E6;--ink:#2C3A52;--soft:#5E6488;--faint:rgba(44,58,82,.48);--line:rgba(44,58,82,.12);--blush:#B9899A;--chip:rgba(44,58,82,.07);--chipon:#3A4566;--chipink:#F7F2EA}
+.card,.card *{transition:color .8s ease,border-color .8s ease,background-color .8s ease}
 body{font-family:Inter,sans-serif;color:var(--ink)}
 button{font-family:inherit}
 .card{position:relative;box-sizing:border-box;height:100%;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:18px 22px 16px;overflow:hidden;display:flex;flex-direction:column}
@@ -51,7 +53,11 @@ const CONFIG = {
   // the languages on the card, after English (two-letter codes). Built in: fr pt es it de.
   // Any other code also works (nl sv fi pl el ru ja zh ko ar tr ca gl ro da uk cs hi): it is translated live.
   // You can also add languages on the card itself with ＋ (remembered in your browser).
-  languages: ['fr', 'pt', 'es', 'it', 'de']
+  languages: ['fr', 'pt', 'es', 'it', 'de'],
+  // 'auto' = light by day, a soft lavender at sunrise and sunset, dark at night · or pin it: 'paper' or 'night'
+  theme: 'auto',
+  // where the sun rises and sets for 'auto' (Lisboa); change to your city if you move
+  city: { lat: 38.72, lon: -9.14 }
 };
 // the words, one per day in a shuffled order. Add your own at the end, in the same shape:
 // ['word', '/pronunciation/', 'part of speech', 'what it means', 'an example', ['français', 'português', 'español', 'italiano', 'deutsch']]
@@ -178,6 +184,23 @@ $('#next').onclick = () => { if (offset < 0) { offset++; render(true); } };
 if (!('speechSynthesis' in window)) $('#say').style.display = 'none';
 if (location.hash.includes('lang=')) lang = location.hash.match(/lang=(\w+)/)[1];
 if (location.hash.includes('panel')) setTimeout(() => { $('#panel').classList.add('open'); panel(); }, 50);
+// ── light by day, dark by night: follows the real sunrise and sunset where you are ──
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+function applyTheme() {
+  let t = CONFIG.theme;
+  if (t === 'auto') {
+    const d = now(), [rise, set] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000;
+    t = (x > rise + m && x < set - m) ? 'day' : (Math.abs(x - rise) <= m || Math.abs(x - set) <= m) ? 'dusk' : 'night';
+  }
+  const card = document.querySelector('.card'); card.classList.remove('night', 'dusk'); if (t === 'night' || t === 'dusk') card.classList.add(t);
+}
+applyTheme(); setInterval(applyTheme, 60000);
 pills(); render(false);
 
 </script>
