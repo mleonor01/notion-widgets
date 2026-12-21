@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On my nightstand · My Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}canvas{display:block;width:100%;height:100%;touch-action:none}
+:root{--bg1:#FBFAF7;--bg2:#F4F1EA;--ink:#2C3A52;--soft:#59708F;--faint:rgba(44,58,82,.45);--line:rgba(44,58,82,.08);--line2:rgba(44,58,82,.18);--track:rgba(89,112,143,.13);--f1:#C9C0E0;--f2:#E6C7CE;--starc:#B9899A;--blush:#C99AA6;--okbg:#59708F;--glow:rgba(255,255,255,.9)}
+.night{--bg1:#1B2440;--bg2:#0F1424;--ink:#F3EEE6;--soft:#C4CDDC;--faint:rgba(243,238,230,.5);--line:rgba(243,238,230,.09);--line2:rgba(243,238,230,.2);--track:rgba(243,238,230,.12);--f1:#9C92C8;--f2:#E6C7CE;--starc:#F6E9EC;--blush:#E6C7CE;--okbg:#8C8BB0;--glow:rgba(230,199,206,.7)}
+body{font-family:Inter,sans-serif;color:var(--ink)}
+.card{box-sizing:border-box;height:100%;color:var(--ink);border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:14px 18px 12px;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+.card::-webkit-scrollbar{display:none}.card>*{flex-shrink:0}
+.title{font:22px/1.1 'Pinyon Script',cursive;color:var(--blush);margin:2px 0 4px}
+#list{display:grid;grid-template-columns:1fr;column-gap:26px}
+@media(min-width:560px){#list{grid-template-columns:1fr 1fr}}
+.row{display:flex;gap:13px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cover{flex:none;width:21px;height:30px;background:var(--c);border-radius:2px 4px 4px 2px;position:relative;box-shadow:inset 3px 0 0 rgba(0,0,0,.13),0 2px 5px rgba(24,32,58,.14)}
+.cover i{position:absolute;left:6px;right:3px;top:7px;height:1.5px;background:rgba(255,255,255,.75);box-shadow:0 3px 0 rgba(255,255,255,.45)}
+.cover:after{content:'';position:absolute;right:5px;bottom:-5px;width:3px;height:8px;background:var(--blush);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.txt{flex:1;min-width:0}
+.t{font:italic 500 17px/1.2 'Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a{font:600 8.5px/1.3 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;align-items:center;gap:10px}
+.track{flex:1;height:4px;border-radius:4px;background:var(--track);position:relative}
+.fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--f1),var(--f2));transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.star{position:absolute;top:50%;transform:translate(-50%,-56%);font-size:12.5px;line-height:1;color:var(--starc);text-shadow:0 0 3px var(--glow),0 0 6px var(--glow);transition:left 1.2s cubic-bezier(.3,.7,.2,1)}
+.num{font:400 10px Inter;color:var(--faint);min-width:50px;text-align:right;white-space:nowrap}
+.num em{font:16px/1 'Pinyon Script',cursive;color:var(--blush);font-style:normal}
+.edit{padding:2px 0 12px 34px;border-bottom:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.step button{border:1px solid var(--line2);background:transparent;color:var(--soft);border-radius:20px;padding:3px 9px;font:500 11px Inter;cursor:pointer}
+.step label{font:italic 15px 'Cormorant Garamond',serif;color:var(--soft);margin:0 4px}
+input{border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);outline:0;font:500 12px Inter;padding:3px 2px}
+.step input{width:44px;text-align:center}
+.acts{display:flex;gap:14px;justify-content:flex-end;align-items:center}
+.link{border:0;background:none;color:var(--soft);font:italic 15px 'Cormorant Garamond',serif;cursor:pointer;padding:0}
+.ok{border:0;background:var(--okbg);color:#fff;border-radius:20px;padding:5px 14px;font:500 11px Inter;cursor:pointer}
+.add{align-self:flex-start;border:0;background:none;color:var(--soft);font:italic 16px 'Cormorant Garamond',serif;cursor:pointer;opacity:.7;margin-top:8px;padding:0}
+.add:hover{opacity:1}
+.form{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.form input{width:100%;box-sizing:border-box}
+#f-title{font:italic 500 17px 'Cormorant Garamond',serif}
+.nums{display:flex;align-items:center;gap:8px;font:italic 15px 'Cormorant Garamond',serif;color:var(--soft)}.nums input{flex:1}
+.note{font:400 10px/1.4 Inter;color:var(--faint);margin-top:8px}
+.empty{font:italic 16px 'Cormorant Garamond',serif;color:var(--faint);padding:12px 0}
+.spark{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);font:22px 'Cormorant Garamond',serif;color:var(--blush);letter-spacing:.4em;animation:sp 1.4s ease-out forwards;pointer-events:none}
+@keyframes sp{from{opacity:0;transform:translate(-50%,-20%)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-120%)}}
+</style>
+</head><body>
+<div class="card night"><div id="title" class="title"></div><div id="list"></div>
+<div id="form" class="form" style="display:none"><input id="f-title" placeholder="Title" autocomplete="off"><input id="f-author" placeholder="Author" autocomplete="off">
+<div class="nums"><input id="f-read" type="number" min="0" placeholder="page I’m on"> of <input id="f-pages" type="number" min="1" placeholder="pages"></div>
+<div class="acts"><button class="link" id="cancel">cancel</button><button class="ok" id="save">put it on the nightstand</button></div></div>
+<button id="add" class="add">+ add a book</button>
+<div id="note" class="note" style="display:none">This copy can’t remember changes. Host it on your GitHub like your greeting, or write your books in the list at the top of the file.</div></div>
+<script>
+/* ── edit these ───────────────────────────── */
+const CONFIG = {
+  title: 'on my nightstand',   // the little handwritten title ('' to hide it)
+  // books to start with: title, author, total pages, page you are on. Example:
+  // ['The Little Prince', 'Antoine de Saint-Exupéry', 96, 64],
+  books: [
+  ]
+  // after that, add and update books in the widget itself (they are kept in your browser, nothing is sent anywhere)
+};
+/* ─────────────────────────────────────────── */
+
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+function setup(cv) { const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * DPR); cv.height = Math.round(r.height * DPR); const c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); return [c, r.width, r.height]; }
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function now() { const m = location.hash.match(/t=([^&]+)/); return m ? new Date(decodeURIComponent(m[1])) : new Date(); }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function wrap(c, text, maxW) { const words = text.split(' '), lines = []; let l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (c.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } if (l) lines.push(l); return lines; }
+function moonAge(d) { return (((d - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % 29.530588853 + 29.530588853) % 29.530588853; }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+// ON MY NIGHTSTAND — the books you are reading, each with a petit progress bar.
+// Tap a book to update the page you are on; "+ add a book" at the bottom. Saved in this browser.
+const $ = s => document.querySelector(s);
+const KEY = 'nightstand:v1';
+let canSave = true; try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { canSave = false; }
+let books = (canSave && store(KEY)) || CONFIG.books.map((b, i) => ({ id: 'b' + i, title: b[0], author: b[1], pages: b[2], read: b[3], t: Date.now() - i }));
+const DEMO = [['The Little Prince', 'Antoine de Saint-Exupéry', 96, 64], ['Meditations', 'Marcus Aurelius', 254, 112], ['L’Étranger', 'Albert Camus', 123, 31], ['Pride and Prejudice', 'Jane Austen', 432, 432]];
+if (location.hash.includes('demo')) books = DEMO.map((b, i) => ({ id: 'b' + i, title: b[0], author: b[1], pages: b[2], read: b[3], t: Date.now() - i }));
+let open = location.hash.includes('edit') ? books[0] && books[0].id : null, adding = location.hash.includes('add');
+const COVERS = ['#C9C0E0', '#E6C7CE', '#AEBBD0', '#B9C9BE', '#59708F', '#D8C8B4'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function save() { if (canSave) store(KEY, books); }
+function pct(b) { return b.pages > 0 ? Math.max(0, Math.min(100, Math.round(b.read / b.pages * 100))) : 0; }
+function render(grow) {
+  const list = books.slice().sort((a, b) => (pct(a) === 100) - (pct(b) === 100) || b.t - a.t);
+  $('#title').textContent = CONFIG.title; $('#title').style.display = CONFIG.title ? '' : 'none';
+  $('#list').innerHTML = list.map((b, i) => {
+    const p = pct(b), done = p === 100, col = COVERS[books.indexOf(b) % COVERS.length];
+    return `<div class="book ${open === b.id ? 'open' : ''}" data-id="${b.id}">
+      <div class="row" data-tap="${b.id}">
+        <div class="cover" style="--c:${col}"><i></i></div>
+        <div class="txt"><div class="t">${esc(b.title)}</div><div class="a">${esc(b.author)}</div>
+          <div class="bar"><div class="track"><div class="fill" style="width:${grow ? 0 : p}%" data-w="${p}"></div><span class="star" style="left:${grow ? 0 : p}%" data-w="${p}">${done ? '✦' : '☾'}</span></div>
+          <div class="num">${done ? '<em>fin</em>' : `${b.read} / ${b.pages}`}</div></div>
+        </div>
+      </div>
+      ${open === b.id ? `<div class="edit">
+        <div class="step"><button data-step="-10">−10</button><button data-step="-1">−</button><label>page <input id="e-read" type="number" min="0" value="${b.read}"> of <input id="e-pages" type="number" min="1" value="${b.pages}"></label><button data-step="1">+</button><button data-step="10">+10</button></div>
+        <div class="acts"><button class="link" data-done>finished ✦</button><button class="link" data-remove>remove</button><button class="ok" data-close>done</button></div>
+      </div>` : ''}
+    </div>`;
+  }).join('') || `<div class="empty">No books on the nightstand yet.</div>`;
+  $('#add').style.display = adding ? 'none' : '';
+  $('#form').style.display = adding ? '' : 'none';
+  $('#note').style.display = canSave || !(open || adding) ? 'none' : '';
+  if (grow) requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('[data-w]').forEach(el => { el.classList.contains('fill') ? el.style.width = el.dataset.w + '%' : el.style.left = el.dataset.w + '%'; })));
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tap],[data-step],[data-done],[data-remove],[data-close],#add,#cancel,#save'); if (!t) return;
+  const b = books.find(x => x.id === open);
+  if (t.dataset.tap) { open = open === t.dataset.tap ? null : t.dataset.tap; adding = false; render(); return; }
+  if (t.dataset.step && b) { sync(b); b.read = Math.max(0, Math.min(b.pages, b.read + +t.dataset.step)); b.t = Date.now(); save(); render(); return; }
+  if (t.hasAttribute('data-done') && b) { sync(b); b.read = b.pages; b.t = Date.now(); save(); open = null; render(); sparkle(); return; }
+  if (t.hasAttribute('data-remove') && b) { books = books.filter(x => x !== b); open = null; save(); render(); return; }
+  if (t.hasAttribute('data-close') && b) { sync(b); b.t = Date.now(); save(); open = null; render(); return; }
+  if (t.id === 'add') { adding = true; open = null; render(); $('#f-title').focus(); return; }
+  if (t.id === 'cancel') { adding = false; render(); return; }
+  if (t.id === 'save') addBook();
+});
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (adding) addBook(); else if (open) { const b = books.find(x => x.id === open); if (b) { sync(b); save(); open = null; render(); } } });
+function sync(b) { const r = $('#e-read'), p = $('#e-pages'); if (p) b.pages = Math.max(1, parseInt(p.value) || b.pages); if (r) b.read = Math.max(0, Math.min(b.pages, parseInt(r.value) || 0)); }
+function addBook() {
+  const title = $('#f-title').value.trim(); if (!title) { $('#f-title').focus(); return; }
+  const pages = Math.max(1, parseInt($('#f-pages').value) || 1);
+  books.push({ id: 'b' + Date.now(), title, author: $('#f-author').value.trim(), pages, read: Math.min(pages, Math.max(0, parseInt($('#f-read').value) || 0)), t: Date.now() });
+  ['#f-title', '#f-author', '#f-pages', '#f-read'].forEach(s => $(s).value = ''); adding = false; save(); render(true);
+}
+function sparkle() { const s = document.createElement('div'); s.className = 'spark'; s.textContent = '✦ ✧ ✦'; document.body.appendChild(s); setTimeout(() => s.remove(), 1400); }
+render(true);
+
+</script>
+</body></html>
