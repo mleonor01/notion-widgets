@@ -5,6 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}canvas{display:block;width:100%;height:100%;touch-action:none}
 :root{--bg1:#FBFAF7;--bg2:#F4F1EA;--ink:#2C3A52;--soft:#59708F;--faint:rgba(44,58,82,.45);--line:rgba(44,58,82,.08);--line2:rgba(44,58,82,.18);--track:rgba(89,112,143,.13);--f1:#C9C0E0;--f2:#E6C7CE;--starc:#B9899A;--blush:#C99AA6;--okbg:#59708F;--glow:rgba(255,255,255,.9)}
+.dusk{--bg1:#EEE9F1;--bg2:#DED6E6;--ink:#2C3A52;--soft:#5E6488;--faint:rgba(44,58,82,.48);--line:rgba(44,58,82,.10);--line2:rgba(44,58,82,.2);--track:rgba(58,69,102,.14);--f1:#B7ADD6;--f2:#E2B9C3;--starc:#A97E90;--blush:#B9899A;--okbg:#5E6488;--glow:rgba(255,255,255,.85)}
+.card,.card *{transition:color .8s ease,border-color .8s ease,background-color .8s ease}
 .night{--bg1:#1B2440;--bg2:#0F1424;--ink:#F3EEE6;--soft:#C4CDDC;--faint:rgba(243,238,230,.5);--line:rgba(243,238,230,.09);--line2:rgba(243,238,230,.2);--track:rgba(243,238,230,.12);--f1:#9C92C8;--f2:#E6C7CE;--starc:#F6E9EC;--blush:#E6C7CE;--okbg:#8C8BB0;--glow:rgba(230,199,206,.7)}
 body{font-family:Inter,sans-serif;color:var(--ink)}
 .card{box-sizing:border-box;height:100%;color:var(--ink);border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:14px 18px 12px;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
@@ -46,7 +48,7 @@ input{border:0;border-bottom:1px solid var(--line2);background:transparent;color
 @keyframes sp{from{opacity:0;transform:translate(-50%,-20%)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-120%)}}
 </style>
 </head><body>
-<div class="card night"><div id="title" class="title"></div><div id="list"></div>
+<div class="card"><div id="title" class="title"></div><div id="list"></div>
 <div id="form" class="form" style="display:none"><input id="f-title" placeholder="Title" autocomplete="off"><input id="f-author" placeholder="Author" autocomplete="off">
 <div class="nums"><input id="f-read" type="number" min="0" placeholder="page I’m on"> of <input id="f-pages" type="number" min="1" placeholder="pages"></div>
 <div class="acts"><button class="link" id="cancel">cancel</button><button class="ok" id="save">put it on the nightstand</button></div></div>
@@ -56,6 +58,10 @@ input{border:0;border-bottom:1px solid var(--line2);background:transparent;color
 /* ── edit these ───────────────────────────── */
 const CONFIG = {
   title: 'on my nightstand',   // the little handwritten title ('' to hide it)
+  // 'auto' = light by day, a soft lavender at sunrise and sunset, dark at night · or pin it: 'paper' or 'night'
+  theme: 'auto',
+  // where the sun rises and sets for 'auto' (Lisboa); change to your city if you move
+  city: { lat: 38.72, lon: -9.14 },
   // books to start with: title, author, total pages, page you are on. Example:
   // ['The Little Prince', 'Antoine de Saint-Exupéry', 96, 64],
   books: [
@@ -131,6 +137,23 @@ function addBook() {
   ['#f-title', '#f-author', '#f-pages', '#f-read'].forEach(s => $(s).value = ''); adding = false; save(); render(true);
 }
 function sparkle() { const s = document.createElement('div'); s.className = 'spark'; s.textContent = '✦ ✧ ✦'; document.body.appendChild(s); setTimeout(() => s.remove(), 1400); }
+// ── light by day, dark by night: follows the real sunrise and sunset where you are ──
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+function applyTheme() {
+  let t = CONFIG.theme;
+  if (t === 'auto') {
+    const d = now(), [rise, set] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000;
+    t = (x > rise + m && x < set - m) ? 'day' : (Math.abs(x - rise) <= m || Math.abs(x - set) <= m) ? 'dusk' : 'night';
+  }
+  const card = document.querySelector('.card'); card.classList.remove('night', 'dusk'); if (t === 'night' || t === 'dusk') card.classList.add(t);
+}
+applyTheme(); setInterval(applyTheme, 60000);
 render(true);
 
 </script>
