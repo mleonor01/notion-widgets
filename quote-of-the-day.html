@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote of the day · My Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}
+:root{--bg1:#FBFAF7;--bg2:#F4F1EA;--ink:#2C3A52;--soft:#59708F;--line:rgba(44,58,82,.10);--blush:#C99AA6}
+.dusk{--bg1:#EEE9F1;--bg2:#DED6E6;--ink:#2C3A52;--soft:#5E6488;--line:rgba(44,58,82,.12);--blush:#B9899A}
+.night{--bg1:#1B2440;--bg2:#0F1424;--ink:#F3EEE6;--soft:#C4CDDC;--line:rgba(243,238,230,.14);--blush:#E6C7CE}
+.card,.card *{transition:color .8s ease,border-color .8s ease,background-color .8s ease}
+.card{position:relative;box-sizing:border-box;height:100%;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:18px 22px 16px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);font-family:Inter,sans-serif}
+.card.night{background:radial-gradient(1px 1px at 30px 40px,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 180px 120px,rgba(255,255,255,.35),transparent),radial-gradient(1.2px 1.2px at 260px 30px,rgba(255,255,255,.45),transparent),linear-gradient(180deg,var(--bg1),var(--bg2));background-size:300px 200px,300px 200px,300px 200px,100% 100%}
+.top{flex:none;display:flex;justify-content:space-between;align-items:center;padding-right:44px;gap:8px}
+.lab{font:600 9.5px Inter,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{white-space:nowrap}
+.nav button{background:none;border:0;color:var(--soft);font:500 19px 'Cormorant Garamond',serif;cursor:pointer;padding:0 3px;line-height:1}
+.nav button:disabled{opacity:.22;cursor:default}
+#body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:14px 0 2px}
+#body.in{animation:in .55s cubic-bezier(.3,.6,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#q{margin:0;padding:2px 26px 2px 15px;border-left:1.5px solid var(--blush);font:italic 500 var(--fs,25px)/1.28 'Cormorant Garamond',serif;color:var(--ink);text-wrap:pretty}
+#tr{font:400 11.5px/1.45 Inter,sans-serif;color:var(--soft);margin:8px 0 0 16.5px}
+#tr:empty{display:none}
+.sign{margin-top:14px;text-align:right}
+#who{font:400 27px/1.15 'Pinyon Script',cursive;color:var(--ink);padding-right:2px}
+#src{font:600 9px/1.5 Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.charm{position:absolute;top:-2px;right:20px;width:30px;height:70px;transform-origin:15px 0;animation:sway 5.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.charm,#body.in{animation:none}}
+</style></head><body>
+<div class="card" id="card">
+<svg class="charm" viewBox="0 0 30 70" aria-hidden="true"><defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#DCE2EC"/><stop offset="1" stop-color="#8E99AD"/></linearGradient><radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CFC8D8"/></radialGradient></defs>
+<line x1="15" y1="0" x2="15" y2="33" stroke="#A6B0C0" stroke-width=".8"/><circle cx="15" cy="17" r="1.7" fill="#E7C9D1"/><circle cx="15" cy="24" r="2.6" fill="url(#pe)"/><circle cx="15" cy="34" r="2.2" fill="none" stroke="#A6B0C0" stroke-width="1"/>
+<path d="M15 36Q16 46.5 24 48.5Q16 50.5 15 64Q14 50.5 6 48.5Q14 46.5 15 36Z" fill="url(#sv)" stroke="rgba(80,90,110,.4)" stroke-width=".5"/><circle cx="15" cy="48.5" r="1.5" fill="url(#pe)"/></svg>
+<div class="top"><span class="lab" id="lab"></span><span class="nav"><button id="prev" title="the day before" aria-label="the day before">‹</button><button id="next" title="the next day" aria-label="the next day">›</button></span></div>
+<div id="body"><p id="q"></p><div id="tr"></div><div class="sign"><div id="who"></div><div id="src"></div></div></div>
+</div>
+<script>
+/* ── edit these ───────────────────────────── */
+const CONFIG = {
+  // 'auto' = light by day, a soft lavender at sunrise and sunset, dark at night · or pin it: 'paper', 'dusk' or 'night'
+  theme: 'auto',
+  // where the sun rises and sets for 'auto' (Lisboa); change to your city if you move
+  city: { lat: 38.72, lon: -9.14 }
+};
+// the quotes, one per day in a shuffled order. Add your own at the end, in the same shape:
+// ['the quote', 'who said it', 'where it comes from', 'a translation, or leave this out']
+const QUOTES = [
+  ['I have loved the stars too fondly to be fearful of the night.', 'Sarah Williams', 'The Old Astronomer'],
+  ['I am no bird; and no net ensnares me.', 'Charlotte Brontë', 'Jane Eyre'],
+  ['If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.', 'Henry David Thoreau', 'Walden'],
+  ['My courage always rises with every attempt to intimidate me.', 'Jane Austen', 'Pride and Prejudice'],
+  ['Il faut cultiver notre jardin.', 'Voltaire', 'Candide', 'We must tend our own garden.'],
+  ['We are all in the gutter, but some of us are looking at the stars.', 'Oscar Wilde', 'Lady Windermere’s Fan'],
+  ['I am not afraid of storms, for I am learning how to sail my ship.', 'Louisa May Alcott', 'Little Women'],
+  ['Audentis Fortuna iuvat.', 'Virgil', 'Aeneid', 'Fortune favours the bold.'],
+  ['There is no charm equal to tenderness of heart.', 'Jane Austen', 'Emma'],
+  ['Hitch your wagon to a star.', 'Ralph Waldo Emerson', 'Society and Solitude'],
+  ['Beware; for I am fearless, and therefore powerful.', 'Mary Shelley', 'Frankenstein'],
+  ['On ne voit bien qu’avec le cœur.', 'Antoine de Saint-Exupéry', 'Le Petit Prince', 'One sees clearly only with the heart.'],
+  ['What do we live for, if it is not to make life less difficult to each other?', 'George Eliot', 'Middlemarch'],
+  ['The sight of the stars always makes me dream.', 'Vincent van Gogh', 'Letter to Theo, 1888'],
+  ['We know what we are, but know not what we may be.', 'William Shakespeare', 'Hamlet'],
+  ['You must do the thing you think you cannot do.', 'Eleanor Roosevelt', 'You Learn by Living'],
+  ['Le cœur a ses raisons, que la raison ne connaît point.', 'Blaise Pascal', 'Pensées', 'The heart has its reasons, of which reason knows nothing.'],
+  ['There is no gate, no lock, no bolt that you can set upon the freedom of my mind.', 'Virginia Woolf', 'A Room of One’s Own'],
+  ['Though she be but little, she is fierce.', 'William Shakespeare', 'A Midsummer Night’s Dream'],
+  ['Nothing great was ever achieved without enthusiasm.', 'Ralph Waldo Emerson', 'Circles'],
+  ['E quindi uscimmo a riveder le stelle.', 'Dante Alighieri', 'Inferno', 'And so we came out to see the stars again.'],
+  ['Peace cannot be kept by force; it can only be achieved by understanding.', 'Albert Einstein', 'Speech, 1930'],
+  ['The best way out is always through.', 'Robert Frost', 'A Servant to Servants'],
+  ['Isn’t it nice to think that to-morrow is a new day with no mistakes in it yet?', 'L. M. Montgomery', 'Anne of Green Gables'],
+  ['It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.', 'Seneca', 'Letters to Lucilius'],
+  ['Mudam-se os tempos, mudam-se as vontades.', 'Luís de Camões', 'Sonetos', 'Times change, and wishes change with them.'],
+  ['A thing of beauty is a joy for ever.', 'John Keats', 'Endymion'],
+  ['I do not wish them to have power over men; but over themselves.', 'Mary Wollstonecraft', 'A Vindication of the Rights of Woman'],
+  ['To strive, to seek, to find, and not to yield.', 'Alfred Tennyson', 'Ulysses'],
+  ['La plus grande chose du monde, c’est de savoir être à soi.', 'Michel de Montaigne', 'Essais', 'The greatest thing in the world is to know how to belong to oneself.'],
+  ['Where you tend a rose, my lad, a thistle cannot grow.', 'Frances Hodgson Burnett', 'The Secret Garden'],
+  ['Have courage to use your own understanding.', 'Immanuel Kant', 'What Is Enlightenment?'],
+  ['It is a narrow mind which cannot look at a subject from various points of view.', 'George Eliot', 'Middlemarch'],
+  ['I would always rather be happy than dignified.', 'Charlotte Brontë', 'Jane Eyre'],
+  ['Forsan et haec olim meminisse iuvabit.', 'Virgil', 'Aeneid', 'Perhaps one day it will be a joy to remember even this.'],
+  ['One cannot think well, love well, sleep well, if one has not dined well.', 'Virginia Woolf', 'A Room of One’s Own'],
+  ['The soul becomes dyed with the colour of its thoughts.', 'Marcus Aurelius', 'Meditations']
+];
+/* ─────────────────────────────────────────── */
+
+const $ = s => document.querySelector(s);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let offset = 0;
+function now() { const m = location.hash.match(/t=([^&]+)/); return m ? new Date(decodeURIComponent(m[1])) : new Date(); }
+function dayOf(o) { const d = now(); d.setDate(d.getDate() + o); return d; }
+function dayNo(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+// a step that shares no factor with the list length, so every quote appears once before any repeats
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+let STEP = 17; while (gcd(STEP, QUOTES.length) !== 1) STEP++;
+function entry(o) { return QUOTES[(dayNo(dayOf(o)) * STEP) % QUOTES.length]; }
+
+// the quote takes the largest size that fits the card
+function fit() {
+  const b = $('#body'), w = $('#card').clientWidth;
+  let fs = Math.max(20, Math.min(34, w / 12.5));
+  const set = () => $('#q').style.setProperty('--fs', fs + 'px');
+  set(); while (b.scrollHeight > b.clientHeight && fs > 13) { fs -= .5; set(); }
+}
+function render(anim) {
+  const [q, who, src, tr] = entry(offset), d = dayOf(offset), b = $('#body');
+  $('#lab').textContent = (offset === 0 ? 'Quote of the day' : offset === -1 ? 'Yesterday’s quote' : `${-offset} days ago`) + ' · ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+  $('#next').disabled = offset >= 0;
+  $('#q').textContent = '“' + q + '”'; $('#tr').textContent = tr || ''; $('#who').textContent = who; $('#src').textContent = src || '';
+  fit();
+  if (anim) { b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); }
+}
+$('#prev').onclick = () => { offset--; render(true); };
+$('#next').onclick = () => { if (offset < 0) { offset++; render(true); } };
+
+// ── light by day, dark by night: follows the real sunrise and sunset where you are ──
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+function applyTheme() {
+  let t = CONFIG.theme;
+  if (t === 'auto') {
+    const d = now(), [rise, set] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000;
+    t = (x > rise + m && x < set - m) ? 'paper' : (Math.abs(x - rise) <= m || Math.abs(x - set) <= m) ? 'dusk' : 'night';
+  }
+  const c = $('#card'); c.classList.toggle('night', t === 'night'); c.classList.toggle('dusk', t === 'dusk');
+}
+let today = dayNo(now());
+setInterval(() => { applyTheme(); const n = dayNo(now()); if (n !== today) { today = n; offset = 0; render(true); } }, 60000);
+addEventListener('resize', fit);
+applyTheme(); render(true);
+if (document.fonts) document.fonts.ready.then(fit);
+</script></body></html>
