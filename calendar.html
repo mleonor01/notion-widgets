@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Calendar · My Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}
+.card{--bg1:#F7F9FC;--bg2:#EAF0F6;--ink:#2C3A52;--soft:#566B89;--faint:rgba(44,58,82,.66);--line:rgba(44,58,82,.11);--line2:rgba(44,58,82,.24);--blush:#A8707F;--pop:#FCFBF9;--cell:#FDFCFB;--wk:rgba(110,145,200,.075);--hov:rgba(89,112,143,.10);--okbg:#59708F;--mix:46%;--track:rgba(89,112,143,.12)}
+.card.dusk{--bg1:#F3EFF6;--bg2:#E2DDEC;--soft:#565C80;--blush:#8E5F76;--pop:#F9F6FA;--cell:#FAF7FB;--okbg:#5E6488}
+.card.night{--bg1:#18213C;--bg2:#0F1527;--ink:#F3EEE6;--soft:#C4CDDC;--faint:rgba(243,238,230,.66);--line:rgba(243,238,230,.10);--line2:rgba(243,238,230,.24);--blush:#E6C7CE;--pop:#212C4B;--cell:#17203A;--wk:rgba(243,238,230,.025);--hov:rgba(243,238,230,.09);--okbg:#7473A0;--mix:34%;--track:rgba(243,238,230,.09)}
+.card{box-sizing:border-box;height:100%;min-height:200px;position:relative;overflow:hidden;color:var(--ink);border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg1),var(--bg2));display:flex;flex-direction:column;font-family:Inter,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px solid var(--soft);outline-offset:2px;border-radius:6px}
+.serif{font-family:'Cormorant Garamond',serif}
+h1{font:400 26px/1.1 'Pinyon Script',cursive;color:var(--blush);margin:0;white-space:nowrap}
+header{display:flex;align-items:center;gap:12px;padding:13px 18px 9px}
+header .sp{flex:1}
+.mo{font:500 26px/1 'Cormorant Garamond',serif;white-space:nowrap}.mo i{color:var(--faint);font-weight:400}
+.ar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}.ar:hover{background:var(--hov)}.ar svg{width:7px;height:12px;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;gap:14px}.tabs button{font:italic 500 16.5px/1.35 'Cormorant Garamond',serif;color:var(--soft);border-bottom:1px solid transparent}.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--blush)}
+.pill{border:1px solid var(--line2);border-radius:20px;padding:4px 12px 5px;font:500 11.5px/1.3 Inter;color:var(--soft);white-space:nowrap}.pill:hover{background:var(--hov);color:var(--ink)}
+main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:0 16px}
+footer{display:flex;align-items:center;gap:14px;padding:8px 18px 11px;min-height:18px}
+.leg{display:flex;gap:13px;flex:1;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent);padding-right:16px}.leg::-webkit-scrollbar{display:none}
+.leg button{display:flex;align-items:center;gap:6px;font:500 11px/1.5 Inter;color:var(--soft);white-space:nowrap}.leg button[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--h);flex:none}
+.st{font:400 11px/1.4 Inter;color:var(--faint);white-space:nowrap}button.st{color:var(--soft);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+/* month */
+.wd{display:grid;grid-template-columns:repeat(7,1fr);font:500 11px/1 Inter;color:var(--faint);padding:0 0 7px}.wd span{padding-left:9px}
+.gr{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--cell)}
+.wr{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:repeat(7,1fr)}.wr+.wr{border-top:1px solid var(--line)}
+.dc{position:relative;padding:5px 7px 0 8px;min-width:0;overflow:hidden;cursor:pointer}.dc+.dc{border-left:1px solid var(--line)}.dc:hover{background:var(--hov)}.dc.we{background:var(--wk)}.dc.we:hover{background:var(--hov)}
+.dn{display:flex;align-items:center;gap:5px;height:22px}.dn b{font:500 16.5px/22px 'Cormorant Garamond',serif;min-width:12px}.out .dn{opacity:.42}
+.now .dn b{background:var(--blush);color:var(--cell);width:22px;height:22px;border-radius:50%;text-align:center;margin-left:-5px;font-weight:600;flex:none}
+.dn em{font:italic 500 13px/1.1 'Cormorant Garamond',serif;color:var(--blush);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn{width:9px;height:9px;border-radius:50%;flex:none;background:radial-gradient(circle at 38% 34%,#FFFDF6,#E9DFC4 75%);box-shadow:0 0 0 .6px rgba(120,110,80,.45),0 0 5px rgba(233,223,196,.8)}
+.ch{position:absolute;left:0;right:0;top:29px;bottom:3px;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:19px;row-gap:3px;pointer-events:none}
+.ev{pointer-events:auto;cursor:pointer;margin:0 5px 0 6px;border-radius:5px;background:color-mix(in srgb,var(--h) var(--mix),var(--cell));font:500 11px/19px Inter;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink)}.ev:hover{background:color-mix(in srgb,var(--h) calc(var(--mix) + 18%),var(--cell))}
+.ev time{font-weight:400;color:var(--faint);margin-right:4px}.ev.l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.ev.r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.mr{pointer-events:none;font:500 10.5px/19px Inter;color:var(--faint);padding-left:9px}
+/* week */
+.wk{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--cell)}
+.wk>div{min-width:0;padding:9px 7px;overflow:auto;scrollbar-width:none;cursor:pointer}.wk>div+div{border-left:1px solid var(--line)}.wk .we{background:var(--wk)}
+.wk h3{margin:0 0 8px;font:500 11px/1.3 Inter;color:var(--faint)}.wk h3 b{display:block;font:500 27px/1.05 'Cormorant Garamond',serif;color:var(--ink)}.wk .now h3 b{color:var(--blush);font-weight:600}
+.wc{display:block;width:100%;box-sizing:border-box;border-radius:7px;background:color-mix(in srgb,var(--h) var(--mix),var(--cell));padding:5px 7px 6px;margin-bottom:5px;font:500 11.5px/1.32 Inter;overflow-wrap:anywhere}.wc small{display:block;font:400 10.5px/1.4 Inter;color:var(--faint)}
+.hn{font:italic 500 13.5px/1.15 'Cormorant Garamond',serif;color:var(--blush);margin:0 0 7px;display:flex;gap:5px;align-items:center}
+/* list */
+.ls{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;margin:0 -4px;padding:0 4px}
+.li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);width:100%}.li:first-child{border-top:0}
+.db{flex:none;width:44px;border-radius:9px;background:var(--hov);text-align:center;padding:4px 0 5px}.db b{display:block;font:600 20px/1.05 'Cormorant Garamond',serif}.db span{font:500 10px/1.2 Inter;color:var(--faint)}
+.lt{flex:1;min-width:0}.lt b{display:block;font:600 17.5px/1.2 'Cormorant Garamond',serif;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.lt span{display:flex;align-items:center;gap:6px;font:400 11px/1.5 Inter;color:var(--faint);margin-top:1px}.lt span u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li.q .db{background:none}.li.q b{font-weight:500;font-style:italic;color:var(--blush)}.li.q .db b{color:var(--faint);font-style:normal}
+.cd{font:italic 500 14.5px/1.2 'Cormorant Garamond',serif;color:var(--soft);white-space:nowrap}
+.none{font:italic 500 17px/1.4 'Cormorant Garamond',serif;color:var(--soft);padding:10px 0}
+/* day */
+.dayw{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+.ring{width:100%;max-width:330px;max-height:330px;margin:0 auto;flex:none;display:block}
+.ring text{fill:var(--faint);font:500 11px Inter;text-anchor:middle}.ring .t{font:500 47px 'Cormorant Garamond',serif;fill:var(--ink)}.ring .c1{font:italic 500 18px 'Cormorant Garamond',serif;fill:var(--ink)}.ring .c2{font:400 11px Inter;fill:var(--faint)}
+.ring .bk{cursor:pointer;transition:opacity .2s}.ring.dim .bk:not(.hi){opacity:.35}
+.dl{margin-top:4px}.dr{display:flex;align-items:center;gap:10px;padding:5.5px 8px;border-radius:8px;font:500 16.5px/1.2 'Cormorant Garamond',serif}.dr>span:nth-child(2){flex:1;min-width:0}.dr time{font:400 11.5px/1.3 Inter;color:var(--faint);white-space:nowrap}.dr .dot{width:10px;height:10px}.dr.g .dot{background:none;border:2.2px solid var(--h);box-sizing:border-box}.dr.at{background:var(--hov)}.dr.at time{color:var(--ink)}
+.ed{display:grid;grid-template-columns:16px minmax(0,1fr) auto 22px;gap:7px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}.ed input{font:500 12px/1.3 Inter;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);padding:4px 1px;min-width:0;border-radius:0;box-sizing:border-box}.ed .tm{display:flex;gap:4px;align-items:center;color:var(--faint);font-size:11px}.ed .tm input{width:46px;text-align:center}.ed .dot{width:14px;height:14px;cursor:pointer}.ed .x{color:var(--faint);text-align:center;font-size:15px}
+.er{font:400 11px/1.4 Inter;color:var(--blush);padding-top:6px;min-height:15px}
+.rowb{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:9px 0 4px}
+.ok{background:var(--okbg);color:#fff;border-radius:20px;padding:6px 15px;font:500 12px/1.4 Inter;text-decoration:none;display:inline-block}
+/* year */
+.yr{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:18px 24px;padding:2px 2px 8px}
+.ym h3{font:italic 500 19px/1.1 'Cormorant Garamond',serif;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line)}.ym.cur h3{color:var(--blush);font-weight:600}
+.yg{display:grid;grid-template-columns:repeat(7,1fr);font:400 10.5px/19px Inter;text-align:center;font-variant-numeric:tabular-nums}.yg span{position:relative;color:var(--ink)}.yg .w{color:var(--faint)}.yg .h{color:var(--blush);font-weight:600}.yg .e::before{content:'';position:absolute;inset:1px 50% 1px auto;width:17px;height:17px;transform:translateX(50%);border-radius:50%;background:color-mix(in srgb,var(--h) calc(var(--mix) + 20%),transparent);z-index:-1}.yg{position:relative;z-index:0}.yg .d{font-weight:600;box-shadow:inset 0 -1.5px 0 var(--blush)}.yg .hd{color:var(--faint);font-size:9.5px}
+.yl{margin-top:6px;font:500 14.5px/1.28 'Cormorant Garamond',serif}.yl div{display:flex;gap:6px;padding:1.5px 0;align-items:baseline}.yl b{font:500 10.5px/1.3 Inter;min-width:14px;text-align:right;color:var(--faint)}.yl .dot,.yl .mn{width:7px;height:7px;transform:translateY(-1px)}.yl .hh{color:var(--blush);font-style:italic}.yl .mm{color:var(--faint);font-style:italic}
+/* panels */
+.pn{position:absolute;inset:0;z-index:9;background:linear-gradient(180deg,var(--bg1),var(--bg2));padding:15px 18px;overflow:auto;display:none;scrollbar-width:thin}.pn.open{display:block}
+.pp{position:absolute;z-index:8;width:270px;max-width:calc(100% - 24px);box-sizing:border-box;background:var(--pop);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 40px rgba(16,24,48,.22);padding:13px 15px 13px;display:none;max-height:calc(100% - 20px);overflow:auto;scrollbar-width:thin}.pp.open{display:block}
+.pp h2{font:500 20px/1.15 'Cormorant Garamond',serif;margin:0;padding-right:22px}.pp h2 i{display:block;font-size:14.5px;color:var(--faint)}.pp .x{position:absolute;right:11px;top:10px;width:24px;height:24px;color:var(--faint);font-size:16px;text-align:center;border-radius:6px}.pp .x:hover{background:var(--hov)}
+.pi{border-top:1px solid var(--line);padding:8px 0;margin-top:9px}.pi+.pi{margin-top:0}.pi b{display:flex;gap:8px;align-items:baseline;font:600 17px/1.2 'Cormorant Garamond',serif}.pi b .dot{transform:translateY(-1px)}.pi span{display:block;font:400 11.5px/1.5 Inter;color:var(--faint);padding-left:16px;overflow-wrap:anywhere}
+.pn p{font:400 12.5px/1.6 Inter;color:var(--faint);margin:0 0 10px;max-width:58ch}.pn .lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}.txt{font:italic 500 16px/1.3 'Cormorant Garamond',serif;color:var(--soft)}.txt:hover{color:var(--ink)}
+.inp{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:9px;background:var(--cell);color:var(--ink);font:400 12px/1.4 Inter;padding:9px 11px;margin:0 0 9px}
+@media(max-width:620px){header{padding:11px 13px 8px;gap:8px;flex-wrap:wrap}main{padding:0 11px}footer{padding:7px 13px 9px}.mo{font-size:22px}.tabs{gap:11px}.dn em{display:none}.wd span{padding-left:6px}.dc{padding-left:5px;padding-right:2px}.ev{margin:0 2px 0 3px;padding:0 4px;font-size:10px}.ev time{display:none}.ev.l{margin-left:0}.ev.r{margin-right:0}.wk{display:block;overflow:auto}.wk>div{display:grid;grid-template-columns:52px 1fr;gap:0 10px;overflow:visible}.wk>div+div{border-left:0;border-top:1px solid var(--line)}.wk h3{grid-row:1/99}.wk .wc,.wk .hn{grid-column:2}}
+@media(max-width:430px){.sm0{display:none}}
+@media(max-width:250px){.ring text:not(.t):not(.c1):not(.c2){display:none}.ring .c1{font-size:23px}.ring .c2{font-size:16px}#ft .st:not([data-ed]):not([data-conn]):not([data-retry]){display:none}footer{flex-wrap:wrap;gap:2px 10px;padding:6px 10px 9px}.leg{display:none}footer .sp{display:none}.dr{flex-wrap:wrap;gap:2px 8px;padding:5px 4px}.dr time{width:100%;padding-left:18px}.db{width:36px}.li{gap:8px}.cd{display:none}h1{font-size:21px}header{padding:10px 10px 6px}main{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="card"><header id="hd"></header><main id="mn"></main><footer id="ft"></footer><div class="pp" id="pp" role="dialog" aria-label="Day"></div><div class="pn" id="pn"></div></div>
+<script>
+/* ── edit these if you like ───────────────── */
+const CONFIG = {
+  theme: 'auto',                       // 'auto' follows the sun · or pin it: 'day', 'dusk', 'night'
+  city: { lat: 38.72, lon: -9.14 },    // where the sun rises and sets (Lisboa)
+  // a word in your Google calendar's name → its colour
+  colours: { stud: 'blue', lang: 'lilac', career: 'slate', person: 'blush', health: 'sage', travel: 'champagne', social: 'peach', project: 'aqua', writ: 'mauve', work: 'taupe', birth: 'champagne' },
+  // your day, until you change it with “edit my day”
+  day: [['Morning routine', '06:00', '07:30', 'champagne'], ['Deep work', '08:00', '11:00', 'blue'], ['Meetings', '11:00', '12:00', 'blush'], ['Lunch and a break', '12:00', '13:00', 'sage'], ['Focus time', '13:00', '16:00', 'lilac'], ['Personal time', '18:00', '21:30', 'aqua'], ['Wind down', '21:30', '22:30', 'mauve']]
+};
+const HUE = { blue: '#9DBBE0', lilac: '#BBA9DE', slate: '#A3B0C4', blush: '#E6AEBB', sage: '#A3C8AE', champagne: '#E8D096', peach: '#EFBB98', aqua: '#93CBC9', mauve: '#D3A2C6', taupe: '#C9B5A2' };
+/* ─────────────────────────────────────────── */
+const $ = s => document.querySelector(s), card = $('.card'), hd = $('#hd'), mn = $('#mn'), ft = $('#ft'), pp = $('#pp'), pn = $('#pn');
+const Q = new URLSearchParams(location.search), HH = new URLSearchParams(location.hash.slice(1)), VIEW = Q.get('view') || 'month';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem('cal:' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('cal:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem('cal:' + k); } catch (e) {} } };
+const T0 = HH.get('t') ? new Date(HH.get('t')).getTime() - Date.now() : 0, now = () => new Date(Date.now() + T0);
+const p2 = n => String(n).padStart(2, '0'), key = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()), day = (y, m, d) => new Date(y, m, d), from = k => { const a = k.split('-'); return day(+a[0], a[1] - 1, +a[2]); }, add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n), hm = d => p2(d.getHours()) + ':' + p2(d.getMinutes());
+const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const mon = d => add(d, -((d.getDay() + 6) % 7)), gap = k => Math.round((Date.UTC(...k.split('-').map((v, i) => i === 1 ? v - 1 : +v)) - Date.UTC(now().getFullYear(), now().getMonth(), now().getDate())) / 864e5);
+const away = k => { const n = gap(k); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n < 0 ? -n + ' days ago' : 'in ' + n + ' days'; };
+
+/* ── Portuguese holidays and full moons, worked out for any year ── */
+const HC = {};
+function holidays(y) {
+  if (HC[y]) return HC[y];
+  const a = y % 19, b = y / 100 | 0, c = y % 100, d = b >> 2, e = b % 4, g = (8 * b + 13) / 25 | 0, h = (19 * a + b - d - g + 15) % 30, i = c >> 2, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = (a + 11 * h + 19 * l) / 433 | 0, n = (h + l - 7 * m + 90) / 25 | 0, p = (h + l - 7 * m + 33 * n + 19) % 32, E = day(y, n - 1, p);
+  const H = {}; [[day(y, 0, 1), 'New Year’s Day'], [add(E, -2), 'Good Friday'], [E, 'Easter'], [day(y, 3, 25), 'Freedom Day'], [day(y, 4, 1), 'Labour Day'], [add(E, 60), 'Corpus Christi'], [day(y, 5, 10), 'Portugal Day'], [day(y, 7, 15), 'Assumption Day'], [day(y, 9, 5), 'Republic Day'], [day(y, 10, 1), 'All Saints’ Day'], [day(y, 11, 1), 'Independence Day'], [day(y, 11, 8), 'Immaculate Conception'], [day(y, 11, 25), 'Christmas Day']]
+    .forEach(([q, s]) => { const w = q.getDay(); H[key(q)] = { n: (H[key(q)] ? H[key(q)].n + ', ' : '') + s, long: w === 1 || w === 5, bridge: w === 2 || w === 4 }; });
+  return HC[y] = H;
+}
+const hol = k => holidays(+k.slice(0, 4))[k];
+const MC = {};
+function moons(y) { // Meeus, chapter 49
+  if (MC[y]) return MC[y]; const r = Math.PI / 180, o = new Set(); for (let k = Math.floor((y - 2000) * 12.3685) - 1 + .5; k < (y + 1 - 2000) * 12.3685 + 1; k++) { const T = k / 1236.85, M = (2.5534 + 29.1053567 * k) * r, N = (201.5643 + 385.81693528 * k + .0107582 * T * T) * r, F = (160.7108 + 390.67050284 * k - .0016118 * T * T) * r, O = (124.7746 - 1.56375588 * k) * r, E = 1 - .002516 * T;
+    const J = 2451550.09766 + 29.530588861 * k + .00015437 * T * T - .40614 * Math.sin(N) + .17302 * E * Math.sin(M) + .01614 * Math.sin(2 * N) + .01043 * Math.sin(2 * F) + .00734 * E * Math.sin(N - M) - .00515 * E * Math.sin(N + M) + .00209 * E * E * Math.sin(2 * M) - .00111 * Math.sin(N - 2 * F) - .00057 * Math.sin(N + 2 * F) + .00056 * E * Math.sin(2 * N + M) - .00042 * Math.sin(3 * N) + .00042 * E * Math.sin(M + 2 * F) + .00038 * E * Math.sin(M - 2 * F) - .00024 * E * Math.sin(2 * N - M) - .00017 * Math.sin(O);
+    o.add(key(new Date((J - 2440587.5) * 864e5 - 69e3))); } return MC[y] = o; }
+const full = k => moons(+k.slice(0, 4)).has(k);
+
+/* ── Google Calendar, through your own private link ── */
+let SRC = HH.get('src') || LS.get('src') || ''; if (HH.get('src')) LS.set('src', SRC);
+const Y = {}; let CALS = LS.get('cals') || [], off = new Set(LS.get('off') || []), status = SRC ? 'loading' : 'none', at = 0;
+const okSrc = s => /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(s);
+const hueOf = n => { const s = n.toLowerCase(), k = Object.keys(CONFIG.colours).find(k => s.includes(k)); if (k) return HUE[CONFIG.colours[k]]; let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return Object.values(HUE)[h % 10]; };
+function ingest(y, j) { // j.ev: [calendar, title, start, end, allDay, place]
+  Y[y] = j.ev.map(e => { const a = e[4], s = a ? from(e[2]) : new Date(e[2]), z = a ? from(e[3]) : new Date(e[3]), last = a ? add(z, -1) : new Date(Math.max(s, z - 1)); return { c: j.cals[e[0]] || 'Calendar', n: (e[1] || '').trim() || 'Busy', s, e: z, a, p: e[5] || '', k0: key(s), k1: key(last < s ? s : last), h: hueOf(j.cals[e[0]] || '') }; });
+  CALS = [...new Set([...CALS, ...j.cals])]; }
+const pend = {}, fail = {};
+async function load(y, force) {
+  if (!SRC || pend[y] || (!force && Date.now() - (fail[y] || 0) < 120000)) return; if (!Y[y]) { const c = LS.get('y' + y); if (c && c.src === SRC) { ingest(y, c.j); at = c.at; } } else if (!force) return;
+  const src = SRC; pend[y] = 1; if (!Y[y]) { status = 'loading'; foot(); }
+  try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 30000), r = await fetch(SRC + '?from=' + y + '-01-01&to=' + (y + 1) + '-01-01', { signal: ac.signal, credentials: 'omit' }); const j = await r.json(); clearTimeout(tm); if (!j || !Array.isArray(j.ev)) throw 0; if (src !== SRC) throw 1; ingest(y, j); delete fail[y]; at = Date.now(); status = 'live'; LS.set('y' + y, { src: SRC, at, j }); LS.set('cals', CALS); }
+  catch (e) { if (src === SRC) { status = 'error'; fail[y] = Date.now(); } }
+  delete pend[y]; render(); }
+const need = (...ys) => [...new Set(ys)].forEach(y => load(y));
+const evs = (a, b) => { const s = new Set(), o = []; for (let y = +a.slice(0, 4) - 1; y <= +b.slice(0, 4); y++) for (const e of Y[y] || []) { if (e.k1 < a || e.k0 > b || off.has(e.c)) continue; const id = e.c + e.n + +e.s; if (!s.has(id)) { s.add(id); o.push(e); } } return o.sort((x, z) => x.k0 < z.k0 ? -1 : x.k0 > z.k0 ? 1 : (z.k1 > z.k0) - (x.k1 > x.k0) || z.a - x.a || x.s - z.s); };
+const span = e => e.a ? (e.k0 === e.k1 ? 'all day' : 'until ' + from(e.k1).getDate() + ' ' + MO[from(e.k1).getMonth()].slice(0, 3)) : hm(e.s) + '–' + hm(e.e);
+const gnew = k => 'https://calendar.google.com/calendar/render?action=TEMPLATE&dates=' + k.replace(/-/g, '') + '/' + key(add(from(k), 1)).replace(/-/g, '');
+const dot = h => `<i class="dot" style="--h:${h}"></i>`, moon = '<i class="mn" title="Full moon"></i>';
+const L = '<svg viewBox="0 0 7 12"><path d="M6 1 1 6l5 5"/></svg>', R = '<svg viewBox="0 0 7 12"><path d="m1 1 5 5-5 5"/></svg>';
+
+/* ── light ── */
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+function theme() { let t = CONFIG.theme; if (t === 'auto') { const d = now(), [r, s] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000; t = (x > r + m && x < s - m) ? 'day' : (Math.abs(x - r) <= m || Math.abs(x - s) <= m) ? 'dusk' : 'night'; } card.classList.toggle('night', t === 'night'); card.classList.toggle('dusk', t === 'dusk'); }
+
+/* ── the month ── */
+let mode = VIEW === 'next' ? 'list' : LS.get('mode') || 'month', cur = day(now().getFullYear(), now().getMonth(), now().getDate());
+function head() {
+  const wk0 = mon(cur), wk1 = add(wk0, 6), t = mode === 'week' ? (wk0.getMonth() === wk1.getMonth() ? `${wk0.getDate()}–${wk1.getDate()} ${MO[wk0.getMonth()]}` : `${wk0.getDate()} ${MO[wk0.getMonth()].slice(0, 3)} – ${wk1.getDate()} ${MO[wk1.getMonth()].slice(0, 3)}`) + ` <i>${wk1.getFullYear()}</i>` : mode === 'list' ? 'Coming up' : `${MO[cur.getMonth()]} <i>${cur.getFullYear()}</i>`;
+  hd.innerHTML = (mode === 'list' ? '' : `<button class="ar" data-go="-1" aria-label="Previous">${L}</button><button class="ar" data-go="1" aria-label="Next">${R}</button>`) + `<div class="mo" aria-live="polite">${t}</div><div class="sp"></div>` + (mode === 'list' ? '' : '<button class="pill" data-today>Today</button>') + `<div class="tabs">${['month', 'week', 'list'].map(m => `<button data-m="${m}" aria-pressed="${m === mode}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div>`; }
+function month() {
+  const f = day(cur.getFullYear(), cur.getMonth(), 1), s = mon(f), n = Math.ceil((((f.getDay() + 6) % 7) + day(cur.getFullYear(), cur.getMonth() + 1, 0).getDate()) / 7), tk = key(now()); need(s.getFullYear(), add(s, n * 7 - 1).getFullYear());
+  mn.innerHTML = `<div class="wd">${WK.map(w => `<span>${w}</span>`).join('')}</div><div class="gr">${Array.from({ length: n }, (_, w) => `<div class="wr">${WK.map((_, i) => { const d = add(s, w * 7 + i), k = key(d), h = hol(k); return `<div class="dc${i > 4 ? ' we' : ''}${d.getMonth() !== f.getMonth() ? ' out' : ''}${k === tk ? ' now' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}"><div class="dn"><b>${d.getDate()}</b>${full(k) ? moon : ''}${h ? `<em title="${h.n}">${h.long || h.bridge ? '✦ ' : ''}${h.n}</em>` : ''}</div></div>`; }).join('')}<div class="ch" data-w="${w}"></div></div>`).join('')}</div>`;
+  const rh = mn.querySelector('.wr').clientHeight, max = Math.max(1, Math.floor((rh - 31) / 22));
+  mn.querySelectorAll('.ch').forEach((el, w) => { const a = add(s, w * 7), ks = WK.map((_, i) => key(add(a, i))), lanes = [], hid = Array(7).fill(0); let html = '';
+    const E = evs(ks[0], ks[6]), slots = E.map(e => { const i0 = Math.max(0, ks.indexOf(e.k0)), i1 = e.k1 > ks[6] ? 6 : ks.indexOf(e.k1); let l = 0; while (lanes[l] && lanes[l].some(q => q[0] <= i1 && q[1] >= i0)) l++; (lanes[l] = lanes[l] || []).push([i0, i1]); return [e, i0, i1, l]; });
+    const over = Array(7).fill(0); slots.forEach(q => { for (let i = q[1]; i <= q[2]; i++) over[i]++; });
+    for (const [e, i0, i1, l] of slots) { let hide = l >= max; for (let i = i0; i <= i1; i++) if (max > 1 && l === max - 1 && over[i] > max) hide = true; if (hide) { for (let i = i0; i <= i1; i++) hid[i]++; continue; }
+      html += `<button class="ev${e.k0 < ks[0] ? ' l' : ''}${e.k1 > ks[6] ? ' r' : ''}" style="--h:${e.h};grid-column:${i0 + 1}/${i1 + 2};grid-row:${l + 1}" data-k="${ks[i0]}" title="${esc(e.n)}">${e.a ? '' : `<time>${hm(e.s)}</time>`}${esc(e.n)}</button>`; }
+    hid.forEach((q, i) => { if (q && max === 1) el.parentNode.children[i].querySelector('.dn').insertAdjacentHTML('beforeend', `<span class="mr" style="margin-left:auto;padding:0">+${q}</span>`); else if (q) html += `<span class="mr" style="grid-column:${i + 1};grid-row:${max}">+${q} more</span>`; }); el.innerHTML = html; });
+}
+function week() { const s = mon(cur), tk = key(now()); need(s.getFullYear(), add(s, 6).getFullYear());
+  mn.innerHTML = `<div class="wk">${WK.map((w, i) => { const d = add(s, i), k = key(d), h = hol(k); return `<div data-k="${k}" class="${i > 4 ? 'we ' : ''}${k === tk ? 'now' : ''}"><h3>${w}<b>${d.getDate()}</b></h3>${h ? `<p class="hn">${h.n}</p>` : ''}${full(k) ? `<p class="hn">${moon}full moon</p>` : ''}${evs(k, k).map(e => `<button class="wc" style="--h:${e.h}" data-k="${k}">${esc(e.n)}<small>${span(e)}</small></button>`).join('')}</div>`; }).join('')}</div>`; }
+function list() { const t = now(), a = key(t), b = key(add(t, 150)), I = evs(a, b).filter(e => e.a || e.e > t).map(e => ({ k: e.k0 < a ? a : e.k0, e })); need(t.getFullYear(), add(t, 150).getFullYear());
+  for (let i = 0; i <= 150; i++) { const k = key(add(t, i)), h = hol(k); if (h) I.push({ k, h }); } I.sort((x, z) => x.k < z.k ? -1 : x.k > z.k ? 1 : !!x.e - !!z.e);
+  mn.innerHTML = `<div class="ls">${I.slice(0, 40).map(({ k, e, h }) => { const d = from(k); return `<button class="li${h ? ' q' : ''}" data-k="${k}"><div class="db"><b>${d.getDate()}</b><span>${MO[d.getMonth()].slice(0, 3)}</span></div><div class="lt"><b>${e ? esc(e.n) : h.n}</b><span>${e ? dot(e.h) + `<u>${esc(e.c)} · ${span(e)}</u>` : `<u>${h.long ? 'a long weekend' : h.bridge ? 'one day off makes four' : WD[d.getDay()]}</u>`}</span></div><div class="cd">${away(k)}</div></button>`; }).join('')}</div>`; }
+
+/* ── the day, as a ring ── */
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))), dec = s => { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } };
+const good = a => Array.isArray(a) && a.every(b => Array.isArray(b) && b.length > 3) ? a : null;
+const hDay = HH.get('day'), sd = LS.get('day'); let DAY = (sd && sd.base === (hDay || '') && good(sd.d)) || good(hDay && dec(hDay)) || CONFIG.day, edit = null;
+const keepDay = () => LS.set('day', { d: DAY, base: hDay || '' }), mins = s => { const a = String(s).split(':'); return (+a[0] || 0) * 60 + (+a[1] || 0); };
+const pt = (m, r) => { const a = m / 1440 * 2 * Math.PI - Math.PI / 2; return (170 + r * Math.cos(a)).toFixed(2) + ' ' + (170 + r * Math.sin(a)).toFixed(2); };
+const arc = (a, b, r0, r1) => { let d = (b - a + 1440) % 1440 || 1440; if (d > 1438) d = 1438; const e = a + d, g = d > 720 ? 1 : 0; return `M${pt(a, r1)}A${r1} ${r1} 0 ${g} 1 ${pt(e, r1)}L${pt(e, r0)}A${r0} ${r0} 0 ${g} 0 ${pt(a, r0)}Z`; };
+function dayv() {
+  if (edit) return; const t = now(), k = key(t), m = t.getHours() * 60 + t.getMinutes(); need(t.getFullYear());
+  const inb = (s, e) => { const d = (e - s + 1440) % 1440 || 1440; return (m - s + 1440) % 1440 < d; };
+  const B = DAY.map(b => ({ n: b[0], s: mins(b[1]), e: mins(b[2]), h: HUE[b[3]] || HUE.blue })), G = evs(k, k).filter(e => !e.a).map(e => ({ n: e.n, s: e.k0 < k ? 0 : e.s.getHours() * 60 + e.s.getMinutes(), e: e.k1 > k ? 1440 : e.e.getHours() * 60 + e.e.getMinutes() || 1440, h: e.h, g: 1 })), A = evs(k, k).filter(e => e.a), at = G.find(b => inb(b.s, b.e)) || B.find(b => inb(b.s, b.e)), nx = [...B, ...G].map(b => ({ b, d: (b.s - m + 1440) % 1440 || 1440 })).sort((x, z) => x.d - z.d)[0];
+  const [r, s] = sunTimes(t, CONFIG.city.lat, CONFIG.city.lon).map(x => { const d = new Date(x); return d.getHours() * 60 + d.getMinutes(); }), ff = x => p2((x / 60 | 0) % 24) + ':' + p2(x % 60), I = [...B, ...G].sort((x, z) => x.s - z.s || (x.g || 0) - (z.g || 0));
+  hd.innerHTML = `<h1>today</h1><div class="sp"></div><div class="cd sm0">${WD[t.getDay()]} ${t.getDate()} ${MO[t.getMonth()].slice(0, 3)}</div>`;
+  mn.innerHTML = `<div class="dayw"><svg class="ring" viewBox="0 0 340 340" role="img" aria-label="Your day as a 24-hour ring, midnight at the top"><path d="${arc(0, 1440, 97, 128)}" fill="none"/><circle cx="170" cy="170" r="112.5" fill="none" stroke="var(--track)" stroke-width="31"/>` +
+    I.map((b, i) => b.g ? `<path class="bk" data-i="${i}" d="${arc(b.s, b.e, 131.5, 137)}" fill="${b.h}"/>` : `<path class="bk" data-i="${i}" d="${arc(b.s + 2.5, b.e - 2.5, 97, 128)}" fill="${b.h}" fill-opacity="${b === at ? 1 : .74}"/>`).join('') +
+    Array.from({ length: 24 }, (_, i) => { const c = pt(i * 60, 112.5).split(' '); return `<circle cx="${c[0]}" cy="${c[1]}" r="${i % 6 ? .8 : 1.7}" fill="var(--ink)" fill-opacity="${i % 6 ? .3 : .55}"/>`; }).join('') +
+    `<path d="M${pt(r, 86)}A86 86 0 ${s - r > 720 ? 1 : 0} 1 ${pt(s, 86)}" fill="none" stroke="#E3C988" stroke-width="1.4" stroke-linecap="round"/><path d="M${pt(m, 92)}L${pt(m, 133)}" stroke="var(--ink)" stroke-width="1.2"/><circle cx="${pt(m, 112.5).split(' ')[0]}" cy="${pt(m, 112.5).split(' ')[1]}" r="5.4" fill="var(--pop)" stroke="var(--ink)" stroke-width="1.2"/>` +
+    `<text x="170" y="22">midnight</text><text x="324" y="174">6</text><text x="170" y="328">noon</text><text x="17" y="174">18</text><text class="t" x="170" y="172">${hm(t)}</text><text class="c1" x="170" y="198">${esc(at ? (at.n.length > 19 ? at.n.slice(0, 18) + '…' : at.n) : 'free time')}</text><text class="c2" x="170" y="215">until ${at ? ff(at.e) : nx ? ff(nx.b.s) : 'midnight'}</text></svg>` +
+    `<div class="dl">${A.map(e => `<div class="dr g"><i class="dot" style="--h:${e.h}"></i><span>${esc(e.n)}</span><time>all day</time></div>`).join('')}${I.map((b, i) => `<div class="dr${b.g ? ' g' : ''}${b === at ? ' at' : ''}" data-i="${i}"><i class="dot" style="--h:${b.h}"></i><span>${esc(b.n)}</span><time>${ff(b.s)}–${ff(b.e)}</time></div>`).join('')}</div></div>`;
+  ft.innerHTML = `<button class="st" data-ed>edit my day</button><div class="sp" style="flex:1"></div>${stat()}`;
+  const ring = mn.querySelector('.ring'), hi = i => { ring.classList.toggle('dim', i != null); mn.querySelectorAll('.bk').forEach(p => p.classList.toggle('hi', p.dataset.i === i)); }; mn.querySelectorAll('[data-i]').forEach(e => { e.onpointerenter = () => hi(e.dataset.i); e.onpointerleave = () => hi(null); }); }
+function editor() { const H = Object.keys(HUE); hd.innerHTML = '<h1>my day</h1>'; ft.innerHTML = '';
+  mn.innerHTML = `<div class="dayw">${edit.map((b, i) => `<div class="ed" data-e="${i}"><button class="dot" data-hue style="--h:${HUE[b[3]] || HUE.blue}" aria-label="Change colour"></button><input data-f="0" value="${esc(b[0])}" aria-label="Name" maxlength="40"><span class="tm"><input data-f="1" value="${esc(b[1])}" aria-label="From" inputmode="numeric" maxlength="5">–<input data-f="2" value="${esc(b[2])}" aria-label="To" inputmode="numeric" maxlength="5"></span><button class="x" data-rm aria-label="Remove">×</button></div>`).join('')}<div class="er" role="alert"></div><div class="rowb"><button class="pill" data-plus>add a block</button><div style="flex:1"></div><button class="txt" data-cancel>cancel</button><button class="ok" data-save>Save</button></div></div>`;
+  mn.oninput = e => { const r = e.target.closest('[data-e]'); if (r) edit[r.dataset.e][e.target.dataset.f] = e.target.value; }; }
+const clock = s => { const m = String(s).trim().replace(/[.h]/, ':').match(/^(\d{1,2})(?::?(\d{2}))?$/); return m && +m[1] < 25 && (+m[2] || 0) < 60 ? p2(+m[1] % 24) + ':' + p2(+m[2] || 0) : null; };
+function saveDay() { const o = []; for (const b of edit) { const s = clock(b[1]), e = clock(b[2]); if (!b[0].trim()) continue; if (!s || !e || s === e) { mn.querySelector('.er').textContent = `“${b[0].trim()}” needs two different times, like 09:00 and 10:30.`; return; } o.push([b[0].trim(), s, e, b[3]]); } DAY = o.sort((a, b) => a[1] < b[1] ? -1 : 1); edit = null; mn.oninput = null; keepDay(); render(); }
+
+/* ── the year ── */
+let yy = +Q.get('year') || (now().getMonth() === 11 ? now().getFullYear() + 1 : now().getFullYear());
+function year() { need(yy); const tk = key(now());
+  hd.innerHTML = `<button class="ar" data-yr="-1" aria-label="Previous year">${L}</button><button class="ar" data-yr="1" aria-label="Next year">${R}</button><div class="mo">${yy}</div><div class="sp"></div><div class="st sm0">✦ a long weekend, or one day off makes it one</div>`;
+  mn.innerHTML = `<div class="yr">${MO.map((M, m) => { const n = day(yy, m + 1, 0).getDate(), a = `${yy}-${p2(m + 1)}-01`, z = `${yy}-${p2(m + 1)}-${n}`, E = evs(a, z), pad = (day(yy, m, 1).getDay() + 6) % 7; let g = WK.map(w => `<span class="hd">${w[0]}</span>`).join('') + '<span></span>'.repeat(pad), l = [];
+    for (let i = 1; i <= n; i++) { const k = `${yy}-${p2(m + 1)}-${p2(i)}`, h = hol(k), e = E.find(q => q.k0 <= k && q.k1 >= k), w = (pad + i - 1) % 7 > 4; g += `<span class="${[h ? 'h' : w ? 'w' : '', e ? 'e' : '', k === tk ? 'd' : ''].join(' ')}"${e ? ` style="--h:${e.h}"` : ''}>${i}</span>`; if (h) l.push(`<div class="hh"><b>${i}</b>${h.n}${h.long || h.bridge ? ' ✦' : ''}</div>`); E.filter(q => q.k0 === k || (i === 1 && q.k0 < k)).forEach(q => l.push(`<div><b>${i}</b>${dot(q.h)}<span>${esc(q.n)}</span></div>`)); if (full(k)) l.push(`<div class="mm"><b>${i}</b>${moon}full moon</div>`); }
+    return `<div class="ym${tk.slice(0, 7) === a.slice(0, 7) ? ' cur' : ''}"><h3>${M}</h3><div class="yg">${g}</div><div class="yl">${l.slice(0, 7).join('')}${l.length > 7 ? `<div class="mm"><b></b>and ${l.length - 7} more</div>` : ''}</div></div>`; }).join('')}</div>`; }
+
+/* ── frame ── */
+function stat() { return !SRC ? '<button class="st" data-conn>connect Google Calendar</button>' : status === 'error' ? '<button class="st" data-retry>couldn’t reach Google · try again</button>' : status === 'loading' ? '<span class="st">fetching your calendar…</span>' : `<button class="st" data-conn title="Connection">live from Google</button>`; }
+function foot() { if (VIEW === 'day') { const s = ft.querySelector('.st:last-child'); if (s && !edit) s.outerHTML = stat(); return; } ft.innerHTML = `<div class="leg">${SRC && VIEW !== 'next' ? CALS.map(c => `<button data-c="${esc(c)}" aria-pressed="${!off.has(c)}">${dot(hueOf(c))}${esc(c)}</button>`).join('') : ''}</div>${stat()}`; }
+function render() { if (VIEW === 'day') { dayv(); return; } if (VIEW === 'year') { year(); foot(); return; } if (VIEW === 'next') { hd.innerHTML = '<h1>coming up</h1>'; list(); foot(); return; } head(); mode === 'week' ? week() : mode === 'list' ? list() : month(); foot(); }
+function pop(k, x, y) { const d = from(k), E = evs(k, k), h = hol(k); pp.innerHTML = `<button class="x" data-x aria-label="Close">×</button><h2>${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}<i>${away(k)}${h ? ' · ' + h.n : ''}${full(k) ? ' · full moon' : ''}</i></h2>${E.map(e => `<div class="pi"><b>${dot(e.h)}${esc(e.n)}</b><span>${span(e)} · ${esc(e.c)}</span>${e.p ? `<span>${esc(e.p)}</span>` : ''}</div>`).join('') || '<p class="none">Nothing planned.</p>'}<div class="rowb" style="padding-bottom:0"><a class="ok" href="${gnew(k)}" target="_blank" rel="noopener">Add in Google Calendar</a></div>`; pp.classList.add('open'); const c = card.getBoundingClientRect(), w = pp.offsetWidth, H = pp.offsetHeight; pp.style.left = Math.max(12, Math.min(c.width - w - 12, x - w / 2)) + 'px'; pp.style.top = Math.max(10, Math.min(c.height - H - 10, y + 14)) + 'px'; }
+const shut = () => pp.classList.remove('open');
+const link = v => location.origin + location.pathname + '?view=' + v + (v === 'year' && Q.get('year') ? '&year=' + Q.get('year') : '') + '#src=' + encodeURIComponent(SRC) + (v === 'day' && DAY !== CONFIG.day ? '&day=' + encodeURIComponent(enc(DAY)) : '');
+function conn(msg) { pn.innerHTML = `<div class="lh"><h1>your calendar</h1><button class="txt" data-px>back</button></div>` + (SRC ? `<p>${msg || 'This is reading your Google Calendar, live and one way. Nothing here can change or delete an event.'}</p><p>To see it on your phone and in the Notion app too, use this as the address of the embed. Treat it like a password: whoever has it can read your events.</p><input class="inp" id="lk" readonly value="${esc(link(VIEW))}" aria-label="Your private address"><div class="rowb"><button class="ok" data-cp>Copy the address</button><button class="txt" data-dis>disconnect</button></div>` : `<p>${msg || 'Paste the web app link from your Google script. It starts with script.google.com and ends in /exec.'}</p><input class="inp" id="lk" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Your Google script link" autocomplete="off" spellcheck="false"><div class="rowb"><button class="ok" data-join>Connect</button></div>`); pn.classList.add('open'); }
+card.addEventListener('click', async e => { const t = e.target, q = s => t.closest(s); let b;
+  if (q('[data-x]')) return shut(); if (q('.pp')) return;
+  if (b = q('[data-px]')) { pn.classList.remove('open'); return; }
+  if (q('[data-conn]')) return conn(); if (q('[data-retry]')) { status = 'loading'; for (const y in fail) delete fail[y]; foot(); Object.keys(Y).forEach(y => load(+y, 1)); render(); return; }
+  if (q('[data-join]')) { const v = $('#lk').value.trim().split(/[?#]/)[0]; if (!okSrc(v)) return conn('That isn’t the right link yet. It should start with https://script.google.com/macros/s/ and end in /exec (not /dev).'); b = q('[data-join]'); b.textContent = 'Connecting…'; SRC = v; for (const y in Y) delete Y[y]; CALS = []; for (const y in fail) delete fail[y]; await load(now().getFullYear(), 1); if (!Y[now().getFullYear()]) { SRC = ''; status = 'none'; render(); return conn('Google didn’t answer. Check that the script is deployed as a web app with access set to “Anyone”, then paste the link again.'); } LS.set('src', SRC); render(); return conn('Connected.'); }
+  if (q('[data-dis]')) { SRC = ''; status = 'none'; LS.del('src'); for (const y in Y) { LS.del('y' + y); delete Y[y]; } CALS = []; LS.del('cals'); pn.classList.remove('open'); render(); return; }
+  if (b = q('[data-cp]')) { const i = $('#lk'); let ok = false; try { await navigator.clipboard.writeText(i.value); ok = true; } catch (x) { i.focus(); i.select(); try { ok = document.execCommand('copy'); } catch (y) {} } b.textContent = ok ? 'Copied' : 'Select it and copy'; return; }
+  if (b = q('[data-m]')) { mode = b.dataset.m; LS.set('mode', mode); shut(); return render(); }
+  if (b = q('[data-go]')) { const n = +b.dataset.go; cur = mode === 'week' ? add(cur, 7 * n) : day(cur.getFullYear(), cur.getMonth() + n, 1); shut(); render(); hd.querySelector(`[data-go="${n}"]`).focus({ preventScroll: true }); return; }
+  if (q('[data-today]')) { cur = day(now().getFullYear(), now().getMonth(), now().getDate()); shut(); return render(); }
+  if (b = q('[data-yr]')) { yy += +b.dataset.yr; render(); return; }
+  if (b = q('[data-c]')) { const c = b.dataset.c; off.has(c) ? off.delete(c) : off.add(c); LS.set('off', [...off]); shut(); return render(); }
+  if (q('[data-ed]')) { edit = DAY.map(x => [...x]); return editor(); } if (q('[data-cancel]')) { edit = null; mn.oninput = null; return render(); } if (q('[data-save]')) return saveDay();
+  if (q('[data-plus]')) { const l = edit[edit.length - 1]; edit.push(['', l ? l[2] : '09:00', '', Object.keys(HUE)[edit.length % 10]]); editor(); mn.querySelectorAll('[data-f="0"]')[edit.length - 1].focus(); return; }
+  if (b = q('[data-rm]')) { edit.splice(+b.closest('[data-e]').dataset.e, 1); return editor(); } if (b = q('[data-hue]')) { const r = edit[b.closest('[data-e]').dataset.e], H = Object.keys(HUE); r[3] = H[(H.indexOf(r[3]) + 1) % H.length]; b.style.setProperty('--h', HUE[r[3]]); return; }
+  if (b = q('[data-k]')) { const c = card.getBoundingClientRect(); let x = e.clientX - c.left, y = e.clientY - c.top; if (!e.clientX) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2 - c.left; y = r.top + 20 - c.top; } return pop(b.dataset.k, x, y); } shut(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { shut(); pn.classList.remove('open'); } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.dc')) { e.preventDefault(); e.target.click(); } });
+addEventListener('storage', e => { if (e.key === 'cal:src') { for (const y in fail) delete fail[y]; SRC = LS.get('src') || ''; for (const y in Y) delete Y[y]; status = SRC ? 'loading' : 'none'; render(); } if (e.key === 'cal:off') { off = new Set(LS.get('off') || []); render(); } });
+theme(); render(); let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (!edit) { shut(); render(); } }, 90); }).observe(card);
+let lastD = key(now()); setInterval(() => { theme(); if (VIEW === 'day') dayv(); const k = key(now()); if (k !== lastD) { lastD = k; cur = from(k); render(); } }, 20000);
+const fresh = () => { if (!document.hidden && Date.now() - at > 5 * 60000) Object.keys(Y).forEach(y => load(+y, 1)); }; setInterval(fresh, 60000); document.addEventListener('visibilitychange', fresh);
+document.fonts && document.fonts.ready.then(() => !edit && render());
+</script></body></html>
