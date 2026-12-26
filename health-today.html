@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Today, at a glance · My Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}
+#w{height:100%;--v:246,249,253;--ink:#24324b;--soft:#40536f;--blush:#94546a;--line:rgba(36,50,75,.22);--on:#59708F;--onk:#fff;--hov:rgba(89,112,143,.14);--gold:#B98F3A;--lab:#8b9099;--base:#e9eff7}
+#w.dusk{--v:243,239,247;--ink:#2d2f4d;--soft:#4c4f72;--blush:#8a4f6c;--line:rgba(45,47,77,.22);--base:#e4dfec}
+#w.night{--v:15,20,38;--ink:#F6F1E6;--soft:#D3DAE7;--blush:#EBCBD3;--line:rgba(246,241,230,.22);--on:#7473A0;--hov:rgba(246,241,230,.1);--gold:#D9B56A;--lab:#b9b7b1;--base:#161e37}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:1.6px solid var(--gold);outline-offset:3px;border-radius:12px}
+.pill{display:inline-block;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;padding:6px 16px 8px;font:600 16.5px/1.1 'Cormorant Garamond',serif;color:var(--ink);transition:background .2s;white-space:nowrap}.pill:hover{background:var(--hov)}.pill.on{background:var(--on);border-color:var(--on);color:var(--onk)}
+
+
+html,body{height:100%}#w{--p1:#f3f6fb;--p2:#dfe7f3;--dk:#c4cfe2;--lt:#fffdf6;--dot:rgba(64,83,111,.42);--card:rgba(255,255,255,.5)}
+#w.dusk{--p1:#efeaf5;--p2:#d6d0e6;--dk:#b3aecb;--dot:rgba(76,79,114,.45)}#w.night{--p1:#1d2547;--p2:#0f1329;--dk:#0e1228;--lt:#EFEBE0;--dot:rgba(168,182,215,.5);--ink:#EEF1F8;--soft:#BFCBE2;--card:rgba(200,214,240,.06);--line:rgba(190,205,235,.2);--on:#8393C4}
+#b{position:absolute;inset:0;border-radius:14px;background:linear-gradient(168deg,var(--p1),var(--p2));box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-family:'Cormorant Garamond',serif;padding:18px 18px 12px;box-sizing:border-box;overflow:auto;scrollbar-width:none}#b::-webkit-scrollbar{display:none}
+#tp{display:flex;align-items:center;gap:6px}#dy{font:600 22px/1.1 'Cormorant Garamond',serif;flex:1}.ar{width:26px;height:26px;border-radius:50%;font:400 18px/1 Inter;color:var(--soft);flex:none}.ar:hover{background:var(--hov)}.ar[disabled]{opacity:.25;pointer-events:none}
+#mo{display:block;margin:10px auto 0;width:158px;height:158px;border-radius:50%}#mo svg{width:100%;height:100%;display:block}
+#cy{text-align:center;font:italic 500 17px/1.25 'Cormorant Garamond',serif;color:var(--soft);margin:7px 0 12px;min-height:22px}#cy b{font-weight:600;color:var(--ink);font-style:normal}
+.r{border-top:1px solid var(--line);padding:10px 0 9px}.l{display:flex;align-items:center;font:600 17px/1.15 'Cormorant Garamond',serif}.l span{margin-left:auto;font:italic 500 16px/1.15 'Cormorant Garamond',serif;color:var(--soft)}
+.st{display:flex;align-items:center;gap:8px;margin-left:auto}.st button{width:25px;height:25px;border-radius:50%;border:1px solid var(--line);font:400 15px/1 Inter;color:var(--soft)}.st button:hover{background:var(--hov)}.st i{font:600 19px/1 'Cormorant Garamond',serif;min-width:34px;text-align:center}
+#wa{display:flex;justify-content:space-between;margin-top:8px}#wa svg{width:19px;height:24px;display:block}
+#md{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:9px}#md button{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(40,50,80,.16);transition:transform .15s}#md button:hover{transform:scale(1.14)}#md .on{box-shadow:0 0 0 2px var(--p2),0 0 0 3.4px var(--ink)}
+.sw{margin-left:auto;width:38px;height:21px;border-radius:12px;border:1px solid var(--line);position:relative;transition:background .2s}.sw::after{content:"";position:absolute;left:3px;top:2.5px;width:14px;height:14px;border-radius:50%;background:var(--soft);transition:left .2s}.sw.on{background:var(--on)}.sw.on::after{left:19px;background:#fff}
+#sh{position:absolute;inset:0;border-radius:14px;background:linear-gradient(168deg,var(--p1),var(--p2));box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);padding:22px 20px;box-sizing:border-box;display:none;font:500 17px/1.35 'Cormorant Garamond',serif}#sh.o{display:block}#sh h2{font:600 22px/1.15 'Cormorant Garamond',serif;margin:0 0 8px}#sh p{margin:0 0 12px;color:var(--soft)}#sh input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:500 15px Inter;padding:8px 10px;margin-bottom:12px}.night #sh input{color-scheme:dark}#sh .pill{margin:0 5px 8px 0;font-size:15.5px;padding:5px 13px 7px}
+@media(max-width:215px){#b{padding:15px 13px 10px}#dy{font-size:19px}#mo{width:134px;height:134px}.l{font-size:16px}#md{gap:3px}#wa svg{width:16px;height:21px}#cy{font-size:16px}}
+</style></head><body><div id="w"><div id="b"><div id="tp"><div id="dy"></div><button class="ar" id="pv" aria-label="the day before">‹</button><button class="ar" id="nx" aria-label="the day after">›</button></div><button id="mo" aria-label="set my cycle"></button><div id="cy"></div>
+<div class="r"><div class="l">hours I slept<div class="st"><button id="sm" aria-label="less">–</button><i id="sl"></i><button id="sp" aria-label="more">+</button></div></div></div>
+<div class="r"><div class="l">glasses of water<span id="wn"></span></div><div id="wa"></div></div>
+<div class="r"><div class="l">how I feel<span id="mn"></span></div><div id="md"></div></div>
+<div class="r"><div class="l">medicine taken<button class="sw" id="me" aria-label="medicine taken"></button></div></div></div>
+<div id="sh"><h2>My cycle</h2><p>The first day of the last one. It is saved only here, in this browser.</p><input type="date" id="cd"><button class="pill on" id="ok">Save</button><button class="pill" id="cl">Do not show it</button><button class="pill" id="xx">Back</button></div></div>
+<script>
+const CONFIG = { theme: 'auto', city: { lat: 38.72, lon: -9.14 } };   // 'auto' follows the sun, or 'day' / 'dusk' / 'night'
+const $ = s => document.querySelector(s), W = $('#w'), HS = new URLSearchParams(location.hash.slice(1)), QS = new URLSearchParams(location.search);
+const T0 = HS.get('t') ? new Date(HS.get('t')).getTime() - Date.now() : 0, now = () => new Date(Date.now() + T0);
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+
+function theme() { let t = CONFIG.theme; if (t === 'auto') { const d = now(), [r, s] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000; t = (x > r + m && x < s - m) ? 'day' : (Math.abs(x - r) <= m || Math.abs(x - s) <= m) ? 'dusk' : 'night'; } W.className = t + (W.dataset.v ? ' ' + W.dataset.v : ''); }
+const store = p => ({ get(k) { try { return JSON.parse(localStorage.getItem(p + ':' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(p + ':' + k, JSON.stringify(v)); } catch (e) {} } });
+function copy(x) { const a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); if (!ok && navigator.clipboard) return navigator.clipboard.writeText(x).then(() => true, () => false); return Promise.resolve(ok); }
+const plain = h => new DOMParser().parseFromString(String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+
+const S = store('glance'), MOODS = [['Amazing','#F1DFA6'],['Really good','#F0C9A8'],['Happy','#B9D4B4'],['Neutral','#D8D3C8'],['Stressed','#C3B4DC'],['Sad','#A5BEDD'],['Angry','#DFA3A0'],['Sick or in pain','#C7AE98'],['Horrible','#8E93A3']];
+let off = 0; const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const day = () => { const d = now(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; };
+const get = () => S.get(key(day())) || {}, put = o => { S.set(key(day()), Object.assign(get(), o)); draw(); };
+const phase = d => { const s = 29.530588853, p = ((d.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % s; return (p + s) % s / s; };
+const NAME = p => p < .02 || p > .98 ? 'new moon' : p < .23 ? 'waxing crescent' : p < .27 ? 'first quarter' : p < .48 ? 'waxing moon' : p < .52 ? 'full moon' : p < .73 ? 'waning moon' : p < .77 ? 'last quarter' : 'waning crescent';
+function draw() {
+  theme(); const d = day(), o = get(), p = phase(d), c = S.get('cycle'), L = 28; let n = null;
+  if (c) { const a = new Date(c + 'T12:00:00'); n = Math.round((d - a) / 864e5) + 1; if (n < 1) n = null; }
+  $('#dy').textContent = off === 0 ? 'Today, at a glance' : off === -1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#nx').disabled = off >= 0;
+  let dots = ''; const N = Math.max(L, Math.min(n || 0, 35)); for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / N, on = n && i < n, me = n && i === Math.min(n, N) - 1; dots += `<circle cx="${(74 * Math.cos(a)).toFixed(1)}" cy="${(74 * Math.sin(a)).toFixed(1)}" r="${me ? 4.4 : on ? 2.7 : 2}" fill="${me ? 'var(--gold)' : on ? 'var(--soft)' : 'var(--dot)'}"/>`; }
+  const k = Math.cos(2 * Math.PI * p), rx = Math.abs(k) * 50, wax = p < .5, s1 = wax ? 1 : 0, s2 = (k > 0) === wax ? 0 : 1;
+  $('#mo').innerHTML = `<svg viewBox="-82 -82 164 164"><defs><radialGradient id="g" cx=".4" cy=".34"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#EAE4D6"/><stop offset="1" stop-color="#BDBAC0"/></radialGradient></defs>${dots}<circle r="50" fill="var(--dk)" stroke="var(--dot)"/><path d="M0,-50 A50,50 0 0 ${s1} 0,50 A${rx.toFixed(2)},50 0 0 ${s2} 0,-50Z" fill="url(#g)"/></svg>`;
+  $('#cy').innerHTML = (n && n <= 60 ? `day <b>${n}</b> of my cycle<br>` : '') + NAME(p);
+  $('#sl').textContent = o.s == null ? '–' : (Math.floor(o.s) + (o.s % 1 ? '½' : '')); const g = o.w || 0; $('#wn').textContent = g ? g + (g > 8 ? '' : ' of 8') : '';
+  $('#wa').innerHTML = Array.from({ length: 8 }, (_, i) => `<button data-i="${i}" aria-label="${i + 1} glasses"><svg viewBox="0 0 20 25"><path d="M10 2c4.5 6 7.5 9.6 7.5 13.5a7.5 7.5 0 0 1-15 0C2.5 11.6 5.5 8 10 2z" fill="${i < g ? 'var(--on)' : 'none'}" stroke="${i < g ? 'var(--on)' : 'var(--soft)'}" stroke-width="1.2" stroke-opacity="${i < g ? 1 : .6}"/></svg></button>`).join('');
+  $('#mn').textContent = o.m == null ? '' : MOODS[o.m][0]; $('#md').innerHTML = MOODS.map((m, i) => `<button data-m="${i}" class="${o.m === i ? 'on' : ''}" style="background:${m[1]}" title="${m[0]}" aria-label="${m[0]}"></button>`).join('');
+  $('#me').className = 'sw' + (o.d ? ' on' : '');
+}
+$('#pv').onclick = () => { off--; draw(); }; $('#nx').onclick = () => { if (off < 0) off++; draw(); };
+$('#sm').onclick = () => { const v = get().s; put({ s: v == null ? 7 : Math.max(0, v - .5) }); }; $('#sp').onclick = () => { const v = get().s; put({ s: v == null ? 8 : Math.min(16, v + .5) }); };
+$('#wa').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { const i = +b.dataset.i + 1; put({ w: get().w === i ? i - 1 : i }); } };
+$('#md').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { const i = +b.dataset.m; put({ m: get().m === i ? null : i }); } };
+$('#me').onclick = () => put({ d: !get().d });
+$('#mo').onclick = () => { $('#cd').value = S.get('cycle') || ''; $('#cd').max = key(now()); $('#sh').className = 'o'; };
+$('#ok').onclick = () => { if ($('#cd').value) S.set('cycle', $('#cd').value); $('#sh').className = ''; draw(); }; $('#cl').onclick = () => { S.set('cycle', null); $('#sh').className = ''; draw(); }; $('#xx').onclick = () => { $('#sh').className = ''; };
+let last = key(now()); setInterval(() => { const k = key(now()); if (k !== last) { last = k; off = 0; } if ($('#sh').className !== 'o') draw(); }, 60000);
+draw();
+</script></body></html>
