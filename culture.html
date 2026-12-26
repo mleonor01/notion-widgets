@@ -109,7 +109,7 @@ const LIVE = (() => {
     return pages[name] = { live: 1, t: p.title.replace(/\s*\((?!.*\d).*\)$/, m => /Leonardo|Michelangelo|Botticelli|Raphael|Vermeer|Verdi|Handel|Bernini|Titian|Caravaggio|ballet|painting/i.test(m) ? m : ''), b: body, a: ans, w: p.title, img: p.thumbnail ? p.thumbnail.source : p.original.source, small: p.thumbnail ? p.thumbnail.source.replace(/\/\d+px-/, '/250px-') : p.original.source, r: w / h, c: credit, x: top ? top[2] : '' }; }
   const at = async (t, i) => { const n = Q[t].length, name = await list(t, i % n, Math.floor(i / n)); return name && !OWN.has(name) ? article(name) : null; };
   return { themes: Q.length,
-    async day(t, week) { for (let k = 0; k < 6; k++) { try { const f = await at(t, week + k * 520); if (f) return f; } catch (e) {} } return null; },   // the same subject on the same day, whichever screen she opens
+    async day(t, week) { for (let k = 0; k < 8; k++) { try { const f = await at(t, week + k * 97); if (f) return f; } catch (e) {} } return null; },   // the same subject on the same day, whichever screen she opens
     async more(t, seen) { for (let k = 0; k < 14; k++) { const n = Q[t].length, i = Math.floor(Math.random() * (k < 8 ? 90 : 220)) * n + Math.floor(Math.random() * n); try { const f = await at(t, i); if (f && !seen.includes(f.w)) return f; } catch (e) { if (k > 4) return null; } } return null; } };
 })();
 
