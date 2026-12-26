@@ -59,7 +59,7 @@ const SERIES = {
   'make me laugh': ['Fleabag', 'Derry Girls', 'Ted Lasso', 'The Good Place', 'Schitt\'s Creek', 'The Marvelous Mrs. Maisel', 'Dix pour cent', 'Frasier|1993', 'Brooklyn Nine-Nine'],
   'a love story': ['Bridgerton', 'Outlander', 'Pride and Prejudice|1995', 'Pride and Prejudice|2026', 'Heartstopper', 'Crash Landing on You', 'North & South', 'Poldark', 'Jane the Virgin'],
   'a mystery': ['Sherlock', 'Broadchurch', 'Dark', 'Only Murders in the Building', 'Agatha Christie\'s Poirot', 'Mare of Easttown', 'Lupin', 'Severance', 'The Night Manager'],
-  'another century': ['Downton Abbey', 'Wolf Hall', 'The Gilded Age', 'Versailles', 'Rome', 'The Empress|2022', 'Glória|2021', 'Peaky Blinders', 'The Great'] };
+  'another century': ['Downton Abbey', 'Wolf Hall', 'The Gilded Age', 'Versailles', 'Rome', 'Die Kaiserin|2022', 'Glória|2021', 'Peaky Blinders', 'The Great'] };
 /* and one that never runs out */
 const EVER = 'surprise me', WINS = ['Best Picture Academy Award winners', 'Palme d\'Or winners', 'Golden Bear winners', 'Best Foreign Language Film Academy Award winners', 'Best Film César Award winners', 'Films that won the Best Original Music Score Academy Award', 'Films that won the Best Costume Design Academy Award', 'Films whose cinematographer won the Best Cinematography Academy Award'];
 const LS = store('tonight'); let kind = LS.get('kind') || 'film', mood = LS.get('mood') || 'something beautiful', cur = null, busy = false; if (mood !== EVER && !FILMS[mood]) mood = 'something beautiful';
