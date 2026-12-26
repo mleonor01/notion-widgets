@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>The Frame Shop · My Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}
+#w{height:100%;--v:246,249,253;--ink:#24324b;--soft:#40536f;--blush:#94546a;--line:rgba(36,50,75,.22);--on:#59708F;--onk:#fff;--hov:rgba(89,112,143,.14);--gold:#B98F3A;--lab:#8b9099;--base:#e9eff7}
+#w.dusk{--v:243,239,247;--ink:#2d2f4d;--soft:#4c4f72;--blush:#8a4f6c;--line:rgba(45,47,77,.22);--base:#e4dfec}
+#w.night{--v:15,20,38;--ink:#F6F1E6;--soft:#D3DAE7;--blush:#EBCBD3;--line:rgba(246,241,230,.22);--on:#7473A0;--hov:rgba(246,241,230,.1);--gold:#D9B56A;--lab:#b9b7b1;--base:#161e37}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:1.6px solid var(--gold);outline-offset:3px;border-radius:12px}
+.pill{display:inline-block;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;padding:6px 16px 8px;font:600 16.5px/1.1 'Cormorant Garamond',serif;color:var(--ink);transition:background .2s;white-space:nowrap}.pill:hover{background:var(--hov)}.pill.on{background:var(--on);border-color:var(--on);color:var(--onk)}
+
+
+html,body{overflow:auto;height:auto;min-height:100%}body{background:#e9eff7}body.night{background:#10172b}body.dusk{background:#e4dfec}
+#w{min-height:100vh;height:auto;color:var(--ink);font-family:'Cormorant Garamond',serif;box-sizing:border-box;padding:44px 24px 60px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,520px);gap:52px;justify-content:center;align-items:start}
+h1{font:400 50px/1 'Pinyon Script',cursive;margin:0 0 12px;color:var(--blush)}p{font:500 19px/1.4 'Cormorant Garamond',serif;color:var(--soft);margin:0 0 20px}
+#q{width:100%;box-sizing:border-box;font:500 20px/1.2 'Cormorant Garamond',serif;color:var(--ink);background:rgba(var(--v),.7);border:1px solid var(--line);border-radius:24px;padding:11px 20px 13px;outline:none}#q:focus{border-color:var(--on)}#q::placeholder{color:var(--soft);opacity:.8}
+#k{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}#r{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:40px}#r button{text-align:left;font:600 15px/1.15 'Cormorant Garamond',serif}#r i{display:block;aspect-ratio:3/4;border-radius:7px;background:rgba(var(--v),.6) 50% 25%/cover;margin-bottom:7px;box-shadow:0 0 0 1px var(--line)}#r button:hover i{box-shadow:0 0 0 2px var(--gold)}#r .n{grid-column:1/-1;font:italic 500 18px 'Cormorant Garamond',serif;color:var(--soft)}
+canvas{width:100%;display:block;border-radius:14px;box-shadow:0 20px 50px rgba(8,12,28,.3)}.b{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.or{margin:22px 0 0;font-style:italic;font-size:17.5px}.or label{text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+@media(max-width:860px){#w{grid-template-columns:minmax(0,520px);gap:30px;padding-top:30px}}
+</style></head><body><div id="w"><div><h1>the frame shop</h1><p>Find a picture, put it in a gold frame, then drop it into the Cover of something in your collection.</p><input id="q" placeholder="Pride and Prejudice" aria-label="What are you looking for?"><div id="k"></div><div id="r"></div><p class="or">Or use your own: <label for="f">choose a picture</label>, drop one here, or paste it.</p><input id="f" type="file" accept="image/*" hidden></div><div><canvas id="c" width="1080" height="912"></canvas><div class="b" id="bt"></div></div></div>
+<script>
+const CONFIG = { theme: 'auto', city: { lat: 38.72, lon: -9.14 } };   // 'auto' follows the sun, or 'day' / 'dusk' / 'night'
+const $ = s => document.querySelector(s), W = $('#w'), HS = new URLSearchParams(location.hash.slice(1)), QS = new URLSearchParams(location.search);
+const T0 = HS.get('t') ? new Date(HS.get('t')).getTime() - Date.now() : 0, now = () => new Date(Date.now() + T0);
+function sunTimes(d, lat, lon) {
+  const r = Math.PI / 180, J = d.getTime() / 86400000 + 2440587.5, n = Math.round(J - 2451545.0009 + lon / 360);
+  const Js = n - lon / 360, M = (357.5291 + .98560028 * Js) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
+  const L = (M + C + 282.9372) % 360, Jt = 2451545 + Js + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r), dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+  const w = Math.acos((Math.sin(-.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec))) / r, ms = j => (j - 2440587.5) * 86400000;
+  return [ms(Jt - w / 360), ms(Jt + w / 360)];
+}
+
+function theme() { let t = CONFIG.theme; if (t === 'auto') { const d = now(), [r, s] = sunTimes(d, CONFIG.city.lat, CONFIG.city.lon), x = d.getTime(), m = 35 * 60000; t = (x > r + m && x < s - m) ? 'day' : (Math.abs(x - r) <= m || Math.abs(x - s) <= m) ? 'dusk' : 'night'; } W.className = t + (W.dataset.v ? ' ' + W.dataset.v : ''); }
+const store = p => ({ get(k) { try { return JSON.parse(localStorage.getItem(p + ':' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(p + ':' + k, JSON.stringify(v)); } catch (e) {} } });
+function copy(x) { const a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); if (!ok && navigator.clipboard) return navigator.clipboard.writeText(x).then(() => true, () => false); return Promise.resolve(ok); }
+const plain = h => new DOMParser().parseFromString(String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+
+/* a gold frame on a blue wall */
+function hang(c, i) { const g = c.getContext('2d'), W = c.width, H = c.height, k = W / 1080; g.clearRect(0, 0, W, H); let q = g.createRadialGradient(W / 2, -H * .1, 0, W / 2, -H * .1, H * 1.35); q.addColorStop(0, '#3d517a'); q.addColorStop(.55, '#223052'); q.addColorStop(1, '#141c33'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  const f = 38 * k, mw = W * .8 - 2 * f, mh = H * .84 - 2 * f, a = i ? (i.naturalWidth || i.width) / (i.naturalHeight || i.height) : 1.25; let w = mw, h = w / a; if (h > mh) { h = mh; w = h * a; } if (i && w < mw * .46) w = Math.min(mw * .46, w * 1.12); const x = (W - w) / 2, y = (H - h) / 2 + 4 * k, X = x - f, Y = y - f, R = x + w + f, B = y + h + f;
+  g.save(); g.shadowColor = 'rgba(3,6,18,.62)'; g.shadowBlur = 44 * k; g.shadowOffsetY = 22 * k; g.fillStyle = '#5c431a'; g.fillRect(X, Y, R - X, B - Y); g.restore();
+  const side = (p, x0, y0, x1, y1, S) => { const l = g.createLinearGradient(x0, y0, x1, y1); S.forEach(([o, s]) => l.addColorStop(o, s)); g.fillStyle = l; g.beginPath(); p.forEach(([u, v], n) => n ? g.lineTo(u, v) : g.moveTo(u, v)); g.closePath(); g.fill(); };
+  const T = [[0, '#8a672b'], [.14, '#e2c586'], [.32, '#b48c42'], [.5, '#8d6a2c'], [.66, '#d8b96f'], [.84, '#a98039'], [1, '#6d4f20']], D = [[0, '#6b4e20'], [.16, '#c19a50'], [.34, '#8f6d2f'], [.5, '#6f5222'], [.68, '#b18d47'], [.86, '#866329'], [1, '#4e3815']];
+  side([[X, Y], [R, Y], [x + w, y], [x, y]], 0, Y, 0, y, T); side([[X, Y], [x, y], [x, y + h], [X, B]], X, 0, x, 0, T); side([[R, Y], [R, B], [x + w, y + h], [x + w, y]], R, 0, x + w, 0, D); side([[X, B], [x, y + h], [x + w, y + h], [R, B]], 0, B, 0, y + h, D);
+  g.lineWidth = 1.2 * k; g.strokeStyle = 'rgba(60,40,12,.55)'; for (const [u, v, s, t] of [[X, Y, x, y], [R, Y, x + w, y], [X, B, x, y + h], [R, B, x + w, y + h]]) { g.beginPath(); g.moveTo(u, v); g.lineTo(s, t); g.stroke(); }
+  if (i) { const iw = i.naturalWidth || i.width, ih = i.naturalHeight || i.height, r = Math.max(w / iw, h / ih), sw = w / r, sh = h / r; g.imageSmoothingQuality = 'high'; g.drawImage(i, (iw - sw) / 2, (ih - sh) * .3, sw, sh, x, y, w, h); } else { g.fillStyle = '#1b2542'; g.fillRect(x, y, w, h); }
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 16 * k; g.shadowOffsetY = 5 * k; g.lineWidth = 6 * k; g.strokeStyle = '#3b2a0e'; g.strokeRect(x - 3 * k, y - 3 * k, w + 6 * k, h + 6 * k); g.restore(); }
+
+const C = $('#c'), KIND = [['a film', 'hastemplate:"Infobox film"'], ['a series', 'tv'], ['a play, opera or ballet', 'stage'], ['a work of art', 'hastemplate:"Infobox artwork"'], ['a place', 'place']]; let kind = 0, title = 'cover', tick = 0;
+const wiki = async (q, x) => { const s = x === 'stage' ? q + ' (play OR opera OR ballet OR musical)' : x === 'place' ? q : q + ' ' + x, r = await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&generator=search&gsrnamespace=0&gsrlimit=16&prop=pageimages&piprop=thumbnail|original&pilicense=any&pithumbsize=960&pilimit=16&gsrsearch=' + encodeURIComponent(s)).then(r => r.json()); return ((r.query || {}).pages || []).sort((a, b) => a.index - b.index).filter(p => p.thumbnail).map(p => [p.title.replace(/\s*\((\d{4} )?film\)/, ''), p.thumbnail.source]); };
+const tv = async q => (await fetch('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(q)).then(r => r.json())).filter(s => s.show.image).map(s => [s.show.name, s.show.image.original, s.show.image.medium]);
+async function find() { const q = $('#q').value.trim(), me = ++tick, r = $('#r'); if (!q) return; r.innerHTML = '<div class="n">Looking…</div>'; let L = []; try { L = KIND[kind][1] === 'tv' ? await tv(q) : await wiki(q, KIND[kind][1]); } catch (e) {} if (me !== tick) return; r.innerHTML = L.length ? '' : '<div class="n">Nothing with a picture. Try another spelling, or use your own picture.</div>'; L.slice(0, 8).forEach(([t, u, s]) => { const b = document.createElement('button'), i = document.createElement('i'); i.style.backgroundImage = 'url("' + (s || u) + '")'; b.append(i, t); b.onclick = () => use(u, t); r.append(b); }); }
+function use(u, t) { const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.onload = () => { title = t || 'cover'; hang(C, i); buttons(true); }; i.onerror = () => { $('#bt').textContent = 'That picture would not open. Try another one.'; }; i.src = u; }
+const blob = () => new Promise(r => C.toBlob(r, 'image/png'));
+function buttons(on) { const b = $('#bt'); b.innerHTML = ''; if (!on) return; const mk = (t, c, fn) => { const e = document.createElement('button'); e.className = 'pill' + c; e.textContent = t; e.onclick = () => fn(e); b.append(e); }; mk('save the picture', ' on', async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = title.replace(/[^\p{L}\p{N} ._-]/gu, '') + '.png'; a.click(); }); mk('copy the picture', '', async e => { let ok = true; try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob() })]); } catch (x) { ok = false; } e.textContent = ok ? 'copied' : 'could not copy, save it instead'; setTimeout(() => e.textContent = 'copy the picture', 2600); }); }
+KIND.forEach(([t], i) => { const b = document.createElement('button'); b.className = 'pill'; b.textContent = t; b.onclick = () => { kind = i; [...$('#k').children].forEach((x, j) => x.classList.toggle('on', j === i)); find(); }; $('#k').append(b); }); $('#k').firstChild.classList.add('on');
+let w8; $('#q').oninput = () => { clearTimeout(w8); w8 = setTimeout(find, 450); }; const own = f => f && f.type.startsWith('image/') && use(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, '')); $('#f').onchange = e => own(e.target.files[0]); addEventListener('paste', e => own([...e.clipboardData.files][0])); addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); own(e.dataTransfer.files[0]); });
+const day = () => { theme(); document.body.className = W.className; }; day(); setInterval(day, 6e4); hang(C, null);
+</script></body></html>
