@@ -57,7 +57,7 @@ const name = ROOMS[QS.get('room')] ? QS.get('room') : 'art', ROOM = ROOMS[name],
 /* ── after the written facts, a new subject for ever: the best known articles of each theme on Wikipedia, with a free picture ── */
 const LIVE = (() => {
   const Q = ROOM.map(r => r[2]);
-  const NOT = /\b(porn\w*|erotic\w*|penis|vagina\w*|incest|rap(e|ed|es|ist)|suicid\w*|self-harm)\b/i;   // the only things left out
+  const NOT = /(?!)/;   // nothing is left out
   const PRON = /^(it|he|she|they|this|these|those|that|his|her|their|its|however|another|other|others|in addition|additionally|also|both|such|but|and|or|there|here|the latter|the former|as a result|for example|for instance|later|then|thus|therefore|moreover|furthermore|according to him|when he|when she|while)\b/i;
   const NICE = [[/\bonly\b/i, 3], [/\bfirst\b/i, 2], [/\b(oldest|largest|smallest|longest|tallest|deepest|hottest|coldest|heaviest|brightest|fastest|earliest|rarest)\b/i, 3], [/\bnever\b/i, 3], [/\b(named after|name (comes|derives|means)|originally|derived from|word)\b/i, 2.5], [/\b(legend|secret|mystery|hidden|unknown|mistaken|rediscovered|stolen|forgotten|surviv\w*|invented|inspired)\b/i, 2.5], [/\b(because|so that|although|despite|even though)\b/i, 1.5], [/\b(more than|as much as|as many as|times)\b/i, 1], [/\b(believed|thought to)\b/i, 1]];
   const api = p => fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&' + p, { credentials: 'omit' }).then(r => r.json()), lists = {}, pages = {};
