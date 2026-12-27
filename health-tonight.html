@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tonight</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;-webkit-font-smoothing:antialiased}
+#w{position:relative;min-height:100vh;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);font:500 18px/1.38 'Cormorant Garamond',Georgia,serif;display:flex}
+#w.day{--bg:#f4f0e8;--ink:#24324b;--soft:#5b6782;--line:rgba(36,50,75,.2);--on:#24324b;--onk:#f7f3ea;--pill:rgba(255,255,255,.55);--dim:1}
+#w.dusk{--bg:#e6e3ec;--ink:#2a2f4c;--soft:#5a5d7e;--line:rgba(42,47,76,.2);--on:#2a2f4c;--onk:#f3f0f5;--pill:rgba(255,255,255,.45);--dim:.94}
+#w.night{--bg:#141a2f;--ink:#f3eee2;--soft:#b9c1d4;--line:rgba(243,238,226,.2);--on:#e9e1cf;--onk:#141a2f;--pill:rgba(243,238,226,.06);--dim:.84}
+#w.night{color-scheme:dark}#w.day,#w.dusk{color-scheme:light}#pic{position:absolute;inset:0 0 0 auto;width:42%;background-size:cover;filter:brightness(var(--dim))}#w.night #pic{width:46%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+#c{position:relative;width:55%;min-height:100vh;padding:24px 0 20px 28px;display:flex;flex-direction:column}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap}nav button{all:unset;cursor:pointer;font:600 10.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:0 0 6px;border-bottom:1px solid transparent}nav button.on{color:var(--ink);border-color:var(--ink)}
+section{display:none;flex:1;flex-direction:column;padding-top:16px;min-height:0}section.on{display:flex}
+h1{font:500 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;text-wrap:balance}p{margin:0;color:var(--soft);text-wrap:pretty}i{font-style:italic}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.g{flex:1;min-height:12px}.n{font-size:16px;line-height:1.35}
+button.p,select,input{font:600 16px/1.25 'Cormorant Garamond',Georgia,serif;color:var(--ink);border:1px solid var(--line);background:var(--pill);border-radius:20px;padding:6px 14px;max-width:100%;font-variant-numeric:lining-nums}
+button.p{cursor:pointer}button.p.on{background:var(--on);border-color:var(--on);color:var(--onk)}
+:focus-visible{outline:1.5px solid var(--ink)!important;outline-offset:2px}select option{color:#24324b;background:#fff}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}.row span{color:var(--soft);font-size:16.5px}.row b{font:500 25px/1.05 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.big{font:500 58px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.bar{height:1px;background:var(--line);position:relative;margin:14px 0}.bar i{position:absolute;left:0;top:-1px;height:3px;border-radius:2px;background:var(--ink);width:0}
+#cr{position:absolute;right:14px;bottom:10px;font:italic 500 13px/1 'Cormorant Garamond',Georgia,serif;color:#f6f1e6;opacity:.85;text-shadow:0 0 6px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.8)}
+@media(max-width:470px){#w{display:block}#pic,#w.night #pic{position:relative;inset:auto;width:100%;height:32vh;min-height:120px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}#w.day #pic,#w.dusk #pic{-webkit-mask-image:none;mask-image:none}#c{width:100%;min-height:68vh;padding:16px 20px 16px}section{padding-top:12px}#cr{top:12px;bottom:auto}h1{font-size:27px}.big{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#w{display:block!important}#cr{display:none!important}section{width:100%}#c{width:100%!important;box-sizing:border-box;min-height:100vh!important;padding:26px 32px 22px!important}</style></head><body><div id="w" class="night"><div id="c"><nav><button data-s="0" class="on">Tonight</button></nav><section class="on"><h1>When do I go to bed?</h1><div class="r"><p>I wake up at</p><input type="time" id="t" value="07:30" aria-label="The time I wake up"><button class="p" id="m2">or I sleep now</button></div><div class="g"></div><div id="o"></div><p class="n" id="n" style="padding-top:8px"></p></section></div><div id="cr">Vermeer</div></div><script>
+const $=s=>document.querySelector(s),W=$('#w');
+function sun(d,lat,lon){const r=Math.PI/180,J=d.getTime()/864e5+2440587.5,n=Math.round(J-2451545.0009+lon/360),Js=n-lon/360,M=(357.5291+.98560028*Js)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),L=(M+C+282.9372)%360,Jt=2451545+Js+.0053*Math.sin(M*r)-.0069*Math.sin(2*L*r),dec=Math.asin(Math.sin(L*r)*Math.sin(23.4397*r)),w=Math.acos((Math.sin(-.833*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec)))/r,f=j=>(j-2440587.5)*864e5;return[f(Jt-w/360),f(Jt+w/360)]}
+function light(){const f=new URLSearchParams(location.search).get('theme'),t=Date.now(),[a,b]=sun(new Date(),38.72,-9.14),h=36e5;W.className=f||(t>a+.6*h&&t<b-.9*h?'day':t>a-.6*h&&t<b+.6*h?'dusk':'night')}
+light();setInterval(light,6e4);
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+const KEY='health-';
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.s)};
+function tab(n){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));document.querySelectorAll('section').forEach((b,i)=>b.classList.toggle('on',i===n));mem.set(KEY+'tab',n);dispatchEvent(new Event('tab'+n))}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const num=s=>{let v=String(s).replace(/[^\d.,]/g,'');const c=v.lastIndexOf(','),p=v.lastIndexOf('.');if(c>p)v=v.replace(/\./g,'').replace(',','.');else if(p>-1&&/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');else v=v.replace(/,/g,'');return Math.max(0,parseFloat(v)||0)};
+async function copy(t,b,back){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}b.textContent=ok?'copied':'select it, then ⌘C';setTimeout(()=>b.textContent=back,2200)}
+let now=false;$('#t').value=mem.get('wake')||'07:30';
+const hh=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function bed(){const v=($('#t').value||'07:30').split(':'),wake=v[0]*60+ +v[1],d=new Date(),cur=d.getHours()*60+d.getMinutes();$('#m2').classList.toggle('on',now);
+$('#o').innerHTML=[[6,'nine hours'],[5,'seven and a half'],[4,'six, a short night']].map(([c,l])=>`<div class="row"><span>${l}</span><b>${hh(now?cur+15+c*90:wake-15-c*90)}</b></div>`).join('');
+$('#n').textContent=now?'If I turn off the light now, these are gentle times to wake up.':'Light off at one of these. The quarter of an hour to fall asleep is already counted.'}
+$('#m2').onclick=()=>{now=!now;bed()};$('#t').oninput=()=>{now=false;mem.set('wake',$('#t').value);bed()};bed();setInterval(()=>now&&bed(),3e4);
+</script></body></html>
