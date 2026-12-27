@@ -1,0 +1,27 @@
+:root{color-scheme:light dark}*{box-sizing:border-box;font-variant-numeric:lining-nums!important}html,body{margin:0;height:100%;background:transparent;-webkit-font-smoothing:antialiased}
+#w{position:relative;height:100vh;min-height:300px;border-radius:14px;overflow:hidden;color:var(--ink);background:var(--bg);font:500 17px/1.28 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
+#w.day{--bg:linear-gradient(150deg,#b9cbe6 0%,#d5d9ec 48%,#f0dde0 100%);--ink:#1f2d4b;--soft:#3f4e75;--gold:#80570c;--gf:#c79c43;--rf:#cc8798;--rose:#9a3f58;--star:#fff;--ring:#5f74a3;--line:rgba(31,45,75,.24);--pill:rgba(255,255,255,.5);--on:#2c3d68;--onk:#fff;--veil:rgba(255,255,255,.3);--deep:rgba(31,45,75,.1);--sheet:#e4e6f3;color-scheme:light}
+#w.dusk{--bg:linear-gradient(150deg,#46557f 0%,#65679a 55%,#916f8b 100%);--ink:#fff;--soft:#eef0f8;--gold:#ffe9b0;--gf:#ffe9b0;--rf:#f3bcc8;--rose:#ffd0d8;--star:#fff3cf;--ring:#d3d9ee;--line:rgba(255,255,255,.32);--pill:rgba(255,255,255,.14);--on:#ffe9b0;--onk:#2b2f55;--veil:rgba(255,255,255,.1);--deep:rgba(20,26,60,.22);--sheet:#565d8c;color-scheme:dark}
+#w.night{--bg:radial-gradient(120% 130% at 22% 30%,#34456f 0%,#222e52 48%,#171f3b 100%);--ink:#fff;--soft:#cfd8ea;--gold:#f0dfae;--gf:#f0dfae;--rf:#f0b9c4;--rose:#f0b9c4;--star:#f4e7bf;--ring:#8fa0c6;--line:rgba(255,255,255,.2);--pill:rgba(255,255,255,.08);--on:#f0dfae;--onk:#1b2542;--veil:rgba(255,255,255,.055);--deep:rgba(8,12,30,.24);--sheet:#26325a;color-scheme:dark}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g{position:relative;height:100%;display:grid;gap:26px;padding:20px 26px;align-items:center}.g>*{min-width:0}
+.c{display:flex;flex-direction:column;gap:9px;min-width:0}
+small{display:block;font:600 10px/1.35 Inter,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+h1{font:500 28px/1.08 'Cormorant Garamond',Georgia,serif;margin:0;text-wrap:balance}h2{font:600 19px/1.15 'Cormorant Garamond',Georgia,serif;margin:0}p{margin:0;text-wrap:pretty}.s{color:var(--soft)}.i{font-style:italic;color:var(--soft);font-size:16px}
+.scr{font:400 34px/1 'Pinyon Script',cursive}
+svg{display:block}svg text{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;fill:var(--ink)}
+.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button,input,select,textarea{font:600 15.5px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ink);background:var(--pill);border:1px solid var(--line);border-radius:20px;padding:6px 12px 7px;font-variant-numeric:lining-nums;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button.on{background:var(--on);color:var(--onk);border-color:var(--on)}button:disabled{opacity:.45;cursor:default}
+button.q{background:none;border-color:transparent;padding:5px 5px 6px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}button.q:hover{color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}option{color:#1f2d4b;background:#fff}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+label{display:flex;flex-direction:column;gap:3px;font-style:italic;font-size:15px;color:var(--soft)}label>*{font-style:normal}
+.tabs{display:flex;gap:4px;align-items:center}.tabs button{background:none;border-color:transparent;color:var(--soft);padding:5px 11px 6px}.tabs button.on{background:var(--pill);border-color:var(--line);color:var(--ink)}
+.dn{display:flex;align-items:center;gap:2px}.dn button{background:none;border:0;padding:3px 8px;font-size:18px;line-height:1;color:var(--soft)}.dn span{font-style:italic;font-size:16px;min-width:74px;text-align:center}
+.gl{background:var(--veil);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.y{color:var(--gold)}.z{color:var(--rose)}
+.tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.12}}
+.sc{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line)}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:640px){#w{overflow:auto}.g{height:auto;min-height:100%;grid-template-columns:1fr!important;gap:14px;padding:16px 18px}h1{font-size:24px}}
