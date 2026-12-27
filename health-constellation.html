@@ -28,11 +28,11 @@ const A=i=>-Math.PI/2+i*Math.PI/3,cx=250,cy=164,R=104,P=(i,v)=>{const k=v?.2+.8*
 const star=(x,y,r)=>{const k=r*.17;return `M${x} ${y-r}Q${x+k} ${y-k} ${x+r} ${y}Q${x+k} ${y+k} ${x} ${y+r}Q${x-k} ${y+k} ${x-r} ${y}Q${x-k} ${y-k} ${x} ${y-r}Z`};
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const D=Array.from({length:95},()=>[rnd()*500,rnd()*330,.5+rnd()*1,.25+rnd()*.55,rnd()]);
 const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1].toLowerCase(),cap=a=>list(a.map((x,i)=>i?x.toLowerCase():x));
-function words(v,l){const S=$('#t'),n=v.filter(Boolean);if(!n.length){S.innerHTML=`<small>my week, in six stars</small><h1>Six quiet stars, waiting for me.</h1><p class="f">${LV?'I write one day, and they light up by themselves.':'I tap each one: once is very faint, five times is shining.'}</p>`;return}
+function words(v,l){const S=$('#t'),n=v.filter(Boolean);if(!n.length){S.innerHTML=`<small>my week, in six stars</small><h1>Six quiet stars, waiting for me.</h1><p class="f">${LV?'I write one day, and they light up by themselves.':'They light up from my pages, or I tap one: once is faint, five times is shining.'}</p>`;return}
 const avg=a=>{const q=a.filter(Boolean);return q.reduce((x,y)=>x+y,0)/q.length},m=avg(v),d=l?m-avg(l):0;
-const h=l&&d>.3?'Brighter than last week.':l&&d<-.3?'A softer light than last week.':m>=4.3?'A bright week.':m>=3.4?'A good week.':m>=2.5?'A half-lit week.':'A quiet week. It happens.';
+const h=l&&d>.3?'Brighter than last week.':l&&d<-.3?'A softer light than last week.':m>=4.3?'A bright week.':m>=3.4?'A good week.':m>=2.5?'A half-lit week.':(new Date().getDay()+6)%7<4?'The first stars are out.':'A quiet week. It happens.';
 const hi=N.filter((x,i)=>v[i]>=4),lo=[...v.keys()].filter(i=>v[i]&&v[i]<=3).sort((a,b)=>v[a]-v[b]).slice(0,2);
-S.innerHTML=`<small>my week, in six stars</small><h1>${h}</h1>`+(hi.length?`<div><i>shining</i><p>${hi.length===6?'All six of them.':cap(hi.slice(0,3))+'.'}</p></div>`:'')+(lo.length?`<div><i>fading</i><p>${cap(lo.map(i=>N[i]))}.</p></div><div><i>one small thing</i><p>${DO[lo[0]]}</p></div>`:'<div><i>one small thing</i><p>Nothing. I keep going.</p></div>')}
+S.innerHTML=`<small>my week, in six stars</small><h1>${h}</h1>`+(hi.length?`<div><i>shining</i><p>${hi.length===6?'All six of them.':cap(hi.slice(0,3))+'.'}</p></div>`:'')+(lo.length?`<div><i>still faint</i><p>${cap(lo.map(i=>N[i]))}.</p></div><div><i>one small thing</i><p>${DO[lo[0]]}</p></div>`:'<div><i>one small thing</i><p>Nothing. I keep going.</p></div>')}
 function draw(){const v=now(),l=last(),any=v.some(Boolean),poly=a=>a.map((x,i)=>P(i,x).map(n=>n.toFixed(1)).join()).join(' ');
 let o='<defs><radialGradient id="gl"><stop offset="0" stop-color="var(--star)" stop-opacity=".85"/><stop offset=".35" stop-color="var(--star)" stop-opacity=".28"/><stop offset="1" stop-color="var(--star)" stop-opacity="0"/></radialGradient></defs>'+D.map(d=>`<circle cx="${d[0].toFixed()}" cy="${d[1].toFixed()}" r="${d[2].toFixed(1)}" fill="var(--star)" opacity="${d[3].toFixed(2)}" ${d[4]>.72?`class="tw" style="animation-delay:${(-d[4]*9).toFixed(1)}s"`:''}/>`).join('');
 for(const q of[.36,.68,1])o+=`<circle cx="${cx}" cy="${cy}" r="${R*q}" fill="none" stroke="var(--ring)" stroke-opacity=".5" stroke-dasharray="1.5 5.5"/>`;
@@ -43,5 +43,5 @@ v.forEach((s,i)=>{const[x,y]=P(i,s),t=T[i],r=s?7+s*1.5:7.5;o+=`<g class="st" tab
 $('#s').innerHTML=o;words(v,l)}
 $('#s').onclick=e=>{const g=e.target.closest('.st');if(g&&!FN){const v=[...now()];v[g.dataset.i]=v[g.dataset.i]%5+1;H[wk()]=v;mem.set('sky',JSON.stringify(H));draw();$('#s').querySelector(`[data-i="${g.dataset.i}"]`).focus({preventScroll:true})}};
 $('#s').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
-addEventListener('hashchange',()=>location.reload());draw();live();if(LV)setInterval(live,9e5);addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
+addEventListener('hashchange',()=>location.reload());const re=()=>{try{H=JSON.parse(mem.get('sky')||'{}')||{}}catch(e){}draw()};addEventListener('storage',re);addEventListener('focus',re);draw();live();if(LV)setInterval(live,9e5);addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
 </script></body></html>
