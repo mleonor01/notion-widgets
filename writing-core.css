@@ -1,0 +1,14 @@
+/* shared by the four pieces of Writing & Research */
+#w{min-height:0}
+#w.night{--bg:linear-gradient(155deg,#272b40 0%,#322f4a 55%,#40395a 100%);--ink:#f3f0f6;--soft:#cdc6da;--ring:#a99cc6;--line:rgba(233,225,212,.17);--pill:rgba(255,255,255,.05);--on:#e9e1d4;--onk:#2a2838;--veil:rgba(255,255,255,.045);--sheet:#322f49;--quiet:linear-gradient(180deg,#1f2028,#24222d);--dot:#24232d}
+#w.dusk{--bg:linear-gradient(155deg,#4b4f73 0%,#625a83 55%,#836f92 100%);--ink:#fff;--soft:#efeaf5;--ring:#d9cdea;--line:rgba(255,255,255,.28);--pill:rgba(255,255,255,.1);--on:#f2eadc;--onk:#2f2b45;--veil:rgba(255,255,255,.09);--sheet:#5c567d;--quiet:linear-gradient(180deg,#474763,#534d6c);--dot:#4d4968}
+#w.day{--bg:linear-gradient(150deg,#d3dbec 0%,#e0daee 52%,#f1e6ea 100%);--ink:#29263c;--soft:#565069;--ring:#8d82aa;--line:rgba(41,38,60,.18);--pill:rgba(255,255,255,.5);--on:#3a3553;--onk:#fff;--veil:rgba(255,255,255,.4);--sheet:#ebe7f3;--quiet:linear-gradient(180deg,#f3f1f7,#eeeaf4);--dot:#f1eef6}
+.m{font:italic 400 14.5px/1.35 Lora,Georgia,serif;color:var(--soft)}.b{font:600 16.5px/1.25 Lora,Georgia,serif;overflow-wrap:anywhere}
+.h{font:600 36px/1.02 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+button{padding:7px 15px 8px;white-space:nowrap}button.add{width:32px;height:32px;border-radius:50%;padding:0 0 3px;font-size:22px;line-height:1;background:var(--on);color:var(--onk);border:0}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}#w.day .k,#w.day .has{box-shadow:0 0 0 1px rgba(41,38,60,.25)}
+.tr{height:4px;border-radius:3px;background:var(--line);overflow:hidden}.tr i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#b7c6e2,#c9bbe2);transition:width .4s}#w.day .tr i{background:linear-gradient(90deg,#7f93c4,#9a83c8)}
+.f{width:100%;border:0;border-bottom:1px solid var(--ring);border-radius:0;background:none;padding:4px 0 6px;font:500 19px/1.2 'Cormorant Garamond',Georgia,serif;resize:none}.f:focus{outline:0;border-color:var(--ink)}.f::placeholder{font-style:italic}
+.sheet{position:absolute;inset:0;background:var(--sheet);display:none;flex-direction:column;gap:11px;padding:20px 24px;overflow:auto;scrollbar-width:thin;z-index:5}.sheet.open{display:flex}
+.end{margin-top:auto;padding-top:8px}select,input[type=date],input[type=number]{border-radius:14px}
+@media(max-width:640px){#w{overflow:hidden}}
