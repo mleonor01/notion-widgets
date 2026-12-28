@@ -1,0 +1,5 @@
+/* shared by the calendar, the next event and the ideas */
+#w{min-height:0}.p{position:relative;height:100%;padding:16px 18px 14px;display:flex;flex-direction:column}
+.scr{color:var(--rose);font-size:35px;white-space:nowrap}#w.day .scr{color:#7f3a55}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}#w.day .k{box-shadow:0 0 0 1px rgba(31,45,75,.3)}
+@media(max-width:640px){#w{overflow:hidden}}
